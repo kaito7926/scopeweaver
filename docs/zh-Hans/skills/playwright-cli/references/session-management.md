@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/session-management.md) · [한국어](../../../../ko/skills/playwright-cli/references/session-management.md) · 简体中文 · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/session-management.md) · [日本語](../../../../ja/skills/playwright-cli/references/session-management.md) · [Español](../../../../es/skills/playwright-cli/references/session-management.md)
+English · [한국어](../../../../ko/skills/playwright-cli/references/session-management.md) · 简体中文 · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/session-management.md) · [日本語](../../../../ja/skills/playwright-cli/references/session-management.md) · [Español](../../../../es/skills/playwright-cli/references/session-management.md)
 
 <a id="browser-session-management"></a>
 

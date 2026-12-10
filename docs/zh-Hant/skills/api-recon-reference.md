@@ -1,4 +1,4 @@
-[English](../../../skills/api-recon/reference.md) · [한국어](../../ko/skills/api-recon-reference.md) · [简体中文](../../zh-Hans/skills/api-recon-reference.md) · 繁體中文 · [日本語](../../ja/skills/api-recon-reference.md) · [Español](../../es/skills/api-recon-reference.md)
+English · [한국어](../../ko/skills/api-recon-reference.md) · [简体中文](../../zh-Hans/skills/api-recon-reference.md) · 繁體中文 · [日本語](../../ja/skills/api-recon-reference.md) · [Español](../../es/skills/api-recon-reference.md)
 
 <a id="api-recon-reference"></a>
 

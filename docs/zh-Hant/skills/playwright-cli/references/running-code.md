@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/running-code.md) · [한국어](../../../../ko/skills/playwright-cli/references/running-code.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/running-code.md) · 繁體中文 · [日本語](../../../../ja/skills/playwright-cli/references/running-code.md) · [Español](../../../../es/skills/playwright-cli/references/running-code.md)
+English · [한국어](../../../../ko/skills/playwright-cli/references/running-code.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/running-code.md) · 繁體中文 · [日本語](../../../../ja/skills/playwright-cli/references/running-code.md) · [Español](../../../../es/skills/playwright-cli/references/running-code.md)
 
 <a id="running-custom-playwright-code"></a>
 

@@ -1,4 +1,4 @@
-[English](../../../skills/scopesentry/SKILL.md) · [한국어](../../ko/skills/scopesentry.md) · [简体中文](../../zh-Hans/skills/scopesentry.md) · 繁體中文 · [日本語](../../ja/skills/scopesentry.md) · [Español](../../es/skills/scopesentry.md)
+English · [한국어](../../ko/skills/scopesentry.md) · [简体中文](../../zh-Hans/skills/scopesentry.md) · 繁體中文 · [日本語](../../ja/skills/scopesentry.md) · [Español](../../es/skills/scopesentry.md)
 
 ---
 name: scopesentry-mcp

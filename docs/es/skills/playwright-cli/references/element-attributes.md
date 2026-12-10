@@ -1,6 +1,6 @@
 # Inspeccionar atributos de elementos
 
-[English](../../../../../skills/playwright-cli/references/element-attributes.md) · [한국어](../../../../ko/skills/playwright-cli/references/element-attributes.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/element-attributes.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/element-attributes.md) · [日本語](../../../../ja/skills/playwright-cli/references/element-attributes.md) · Español
+English · [한국어](../../../../ko/skills/playwright-cli/references/element-attributes.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/element-attributes.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/element-attributes.md) · [日本語](../../../../ja/skills/playwright-cli/references/element-attributes.md) · Español
 
 Si la instantánea no muestra `id`, `class`, atributos `data-*` u otras propiedades DOM, usa `eval` para inspeccionarlas.
 

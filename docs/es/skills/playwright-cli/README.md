@@ -6,7 +6,7 @@ allowed-tools: Bash(playwright-cli:*) Bash(npx:*) Bash(npm:*)
 
 # Automatización de navegador con playwright-cli
 
-[English](../../../../skills/playwright-cli/SKILL.md) · [한국어](../../../ko/skills/playwright-cli/README.md) · [简体中文](../../../zh-Hans/skills/playwright-cli/README.md) · [繁體中文](../../../zh-Hant/skills/playwright-cli/README.md) · [日本語](../../../ja/skills/playwright-cli/README.md) · Español
+English · [한국어](../../../ko/skills/playwright-cli/README.md) · [简体中文](../../../zh-Hans/skills/playwright-cli/README.md) · [繁體中文](../../../zh-Hant/skills/playwright-cli/README.md) · [日本語](../../../ja/skills/playwright-cli/README.md) · Español
 
 ## Inicio rápido
 

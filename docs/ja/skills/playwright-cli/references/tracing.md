@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/tracing.md) | [한국어](../../../../ko/skills/playwright-cli/references/tracing.md) | [简体中文](../../../../zh-Hans/skills/playwright-cli/references/tracing.md) | [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/tracing.md) | [日本語](tracing.md) | [Español](../../../../es/skills/playwright-cli/references/tracing.md)
+ | [한국어](../../../../ko/skills/playwright-cli/references/tracing.md) | [简体中文](../../../../zh-Hans/skills/playwright-cli/references/tracing.md) | [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/tracing.md) | [日本語](tracing.md) | [Español](../../../../es/skills/playwright-cli/references/tracing.md)
 
 <a id="tracing"></a>
 # トレース

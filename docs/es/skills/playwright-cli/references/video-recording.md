@@ -1,6 +1,6 @@
 # Grabación de vídeo
 
-[English](../../../../../skills/playwright-cli/references/video-recording.md) · [한국어](../../../../ko/skills/playwright-cli/references/video-recording.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/video-recording.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/video-recording.md) · [日本語](../../../../ja/skills/playwright-cli/references/video-recording.md) · Español
+English · [한국어](../../../../ko/skills/playwright-cli/references/video-recording.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/video-recording.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/video-recording.md) · [日本語](../../../../ja/skills/playwright-cli/references/video-recording.md) · Español
 
 Graba sesiones de automatización para depuración, documentación o verificación. Produce WebM (códec VP8/VP9).
 

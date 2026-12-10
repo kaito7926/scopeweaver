@@ -1,4 +1,4 @@
-[English](../../../skills/api-recon/SKILL.md) · [한국어](../../ko/skills/api-recon.md) · 简体中文 · [繁體中文](../../zh-Hant/skills/api-recon.md) · [日本語](../../ja/skills/api-recon.md) · [Español](../../es/skills/api-recon.md)
+English · [한국어](../../ko/skills/api-recon.md) · 简体中文 · [繁體中文](../../zh-Hant/skills/api-recon.md) · [日本語](../../ja/skills/api-recon.md) · [Español](../../es/skills/api-recon.md)
 
 ---
 name: api-recon

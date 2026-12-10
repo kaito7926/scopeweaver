@@ -1,4 +1,4 @@
-[English](../../../skills/api-recon/reference.md) | [한국어](../../ko/skills/api-recon-reference.md) | [简体中文](../../zh-Hans/skills/api-recon-reference.md) | [繁體中文](../../zh-Hant/skills/api-recon-reference.md) | [日本語](api-recon-reference.md) | [Español](../../es/skills/api-recon-reference.md)
+ | [한국어](../../ko/skills/api-recon-reference.md) | [简体中文](../../zh-Hans/skills/api-recon-reference.md) | [繁體中文](../../zh-Hant/skills/api-recon-reference.md) | [日本語](api-recon-reference.md) | [Español](../../es/skills/api-recon-reference.md)
 
 <a id="api-recon-reference"></a>
 # api-recon の参照資料

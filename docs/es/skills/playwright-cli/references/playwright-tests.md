@@ -1,6 +1,6 @@
 # Ejecutar pruebas Playwright
 
-[English](../../../../../skills/playwright-cli/references/playwright-tests.md) · [한국어](../../../../ko/skills/playwright-cli/references/playwright-tests.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/playwright-tests.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/playwright-tests.md) · [日本語](../../../../ja/skills/playwright-cli/references/playwright-tests.md) · Español
+English · [한국어](../../../../ko/skills/playwright-cli/references/playwright-tests.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/playwright-tests.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/playwright-tests.md) · [日本語](../../../../ja/skills/playwright-cli/references/playwright-tests.md) · Español
 
 Ejecuta pruebas con `npx playwright test` o un script del gestor de paquetes. Para no abrir el informe HTML interactivo, usa la variable `PLAYWRIGHT_HTML_OPEN=never`.
 

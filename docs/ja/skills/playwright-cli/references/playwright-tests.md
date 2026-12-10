@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/playwright-tests.md) | [한국어](../../../../ko/skills/playwright-cli/references/playwright-tests.md) | [简体中文](../../../../zh-Hans/skills/playwright-cli/references/playwright-tests.md) | [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/playwright-tests.md) | [日本語](playwright-tests.md) | [Español](../../../../es/skills/playwright-cli/references/playwright-tests.md)
+ | [한국어](../../../../ko/skills/playwright-cli/references/playwright-tests.md) | [简体中文](../../../../zh-Hans/skills/playwright-cli/references/playwright-tests.md) | [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/playwright-tests.md) | [日本語](playwright-tests.md) | [Español](../../../../es/skills/playwright-cli/references/playwright-tests.md)
 
 <a id="running-playwright-tests"></a>
 # Playwright のテストを実行する

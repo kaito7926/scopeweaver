@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/test-generation.md) · [한국어](../../../../ko/skills/playwright-cli/references/test-generation.md) · 简体中文 · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/test-generation.md) · [日本語](../../../../ja/skills/playwright-cli/references/test-generation.md) · [Español](../../../../es/skills/playwright-cli/references/test-generation.md)
+English · [한국어](../../../../ko/skills/playwright-cli/references/test-generation.md) · 简体中文 · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/test-generation.md) · [日本語](../../../../ja/skills/playwright-cli/references/test-generation.md) · [Español](../../../../es/skills/playwright-cli/references/test-generation.md)
 
 <a id="test-generation-plan--generate--heal"></a>
 

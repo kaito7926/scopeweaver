@@ -1,6 +1,6 @@
 # Gestión de almacenamiento
 
-[English](../../../../../skills/playwright-cli/references/storage-state.md) · [한국어](../../../../ko/skills/playwright-cli/references/storage-state.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/storage-state.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/storage-state.md) · [日本語](../../../../ja/skills/playwright-cli/references/storage-state.md) · Español
+English · [한국어](../../../../ko/skills/playwright-cli/references/storage-state.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/storage-state.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/storage-state.md) · [日本語](../../../../ja/skills/playwright-cli/references/storage-state.md) · Español
 
 Gestiona cookies, localStorage, sessionStorage y estado de almacenamiento del navegador.
 

@@ -55,3 +55,27 @@ The host-owned `enableNoa` fix forwards the already configured context window,
 including 250K and 1M, rather than silently replacing it with the SDK's 200K
 fallback. Output-token limits, disabled Noa and native Ollama policies are
 separate and retained. See the paired [verification guide](VERIFICATION.md).
+
+## Bundled skill library — 2026-12-10
+
+The `skills/` tree now carries 422 skills: 8 ScopeWeaver Strix methodology skills
+(Apache-2.0, imported via `PhucQuan/scopeweaver`), 329 Decepticon skills
+(Apache-2.0, `BitterSecurity/Decepticon@f5321cc`), and 85 Claude-BugHunter skills
+(CC BY 4.0 prose, MIT scripts, `elementalsouls/Claude-BugHunter@d4a12c9`).
+
+`skill.LoadDir` reads a single directory level, so every skill is a flat
+`skills/<name>/SKILL.md` directory with the directory name equal to the
+frontmatter `name`. Decepticon names are prefixed `dc-` and Claude-BugHunter names
+`cbh-`; colliding Decepticon leaves gain a parent segment
+(`dc-analyst-sql-injection` vs `dc-web-sql-injection`). Skill bodies keep their
+upstream text; only path references were rewritten to the flat names or to
+`${SKILL_DIR}`, and frontmatter keys outside the agentskills.io set were removed.
+The full name-to-upstream map is [SKILLS_INDEX.md](SKILLS_INDEX.md).
+
+Six skills previously shipped here were deleted by the maintainers and are not
+restored: `api-recon`, `playwright-cli`, `scopesentry`, `strix-analysis`,
+`decepticon-bounty-report` and `decepticon-dfir-evidence`. The last two were
+ScopeWeaver adaptations of Decepticon's `plugins/verifier/bounty-report` and
+`standard/dfir/specialist-methods`; the upstream originals are now shipped as
+`dc-bounty-report` and `dc-specialist-methods`. Licenses are recorded in
+`THIRD_PARTY_NOTICES.txt`.

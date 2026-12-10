@@ -15,9 +15,8 @@
 - [側問](sidequestion/README.md)
 - [側問上下文預算](sidequestion/CONTEXT_BUDGET.md)
 - [歷史側問驗證](sidequestion/VALIDATION.md)
-- [ScopeSentry MCP 指南](skills/scopesentry.md)
-- [API 偵察指南](skills/api-recon.md)與[參考](skills/api-recon-reference.md)
-- [Playwright CLI 指南](skills/playwright-cli/README.md)
+- [技能目錄](../SKILLS_INDEX.md) — `skills/` 下的全部技能及其來源
+- [ScopeSentry MCP 指南](skills/scopesentry.md) _(已移除，歷史副本)_
 - [上游變更歷史](../../CHANGELOG.md)
 
 英文技能檔仍為可執行的技能入口。`docs/{ko,zh-Hans,zh-Hant,ja,es}/skills` 中的翻譯副本僅供參考，不會註冊額外技能。六種語言皆保留程式識別碼、指令與相容模式的原始拼寫。

@@ -5,7 +5,7 @@ description: Usar para inventariar las interfaces API de un sitio dentro del alc
 
 # Reconocimiento de API (descubrimiento de interfaces frontend)
 
-[English](../../../skills/api-recon/SKILL.md) · [한국어](../../ko/skills/api-recon.md) · [简体中文](../../zh-Hans/skills/api-recon.md) · [繁體中文](../../zh-Hant/skills/api-recon.md) · [日本語](../../ja/skills/api-recon.md) · Español
+English · [한국어](../../ko/skills/api-recon.md) · [简体中文](../../zh-Hans/skills/api-recon.md) · [繁體中文](../../zh-Hant/skills/api-recon.md) · [日本語](../../ja/skills/api-recon.md) · Español
 
 Con autorización, descubre lo más completamente posible API backend (rutas, métodos, parámetros, respuestas), rutas frontend y desencadenantes de interfaz (pestañas, diálogos, acciones de tabla).
 

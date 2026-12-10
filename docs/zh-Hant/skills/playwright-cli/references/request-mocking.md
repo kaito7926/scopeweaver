@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/request-mocking.md) · [한국어](../../../../ko/skills/playwright-cli/references/request-mocking.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/request-mocking.md) · 繁體中文 · [日本語](../../../../ja/skills/playwright-cli/references/request-mocking.md) · [Español](../../../../es/skills/playwright-cli/references/request-mocking.md)
+English · [한국어](../../../../ko/skills/playwright-cli/references/request-mocking.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/request-mocking.md) · 繁體中文 · [日本語](../../../../ja/skills/playwright-cli/references/request-mocking.md) · [Español](../../../../es/skills/playwright-cli/references/request-mocking.md)
 
 <a id="request-mocking"></a>
 

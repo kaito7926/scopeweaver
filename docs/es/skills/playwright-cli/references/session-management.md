@@ -1,6 +1,6 @@
 # Gestión de sesiones de navegador
 
-[English](../../../../../skills/playwright-cli/references/session-management.md) · [한국어](../../../../ko/skills/playwright-cli/references/session-management.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/session-management.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/session-management.md) · [日本語](../../../../ja/skills/playwright-cli/references/session-management.md) · Español
+English · [한국어](../../../../ko/skills/playwright-cli/references/session-management.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/session-management.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/session-management.md) · [日本語](../../../../ja/skills/playwright-cli/references/session-management.md) · Español
 
 Ejecuta varias sesiones aisladas simultáneas con persistencia de estado.
 

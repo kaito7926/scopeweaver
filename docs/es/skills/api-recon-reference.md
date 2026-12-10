@@ -1,6 +1,6 @@
 # Referencia de api-recon
 
-[English](../../../skills/api-recon/reference.md) · [한국어](../../ko/skills/api-recon-reference.md) · [简体中文](../../zh-Hans/skills/api-recon-reference.md) · [繁體中文](../../zh-Hant/skills/api-recon-reference.md) · [日本語](../../ja/skills/api-recon-reference.md) · Español
+English · [한국어](../../ko/skills/api-recon-reference.md) · [简体中文](../../zh-Hans/skills/api-recon-reference.md) · [繁體中文](../../zh-Hant/skills/api-recon-reference.md) · [日本語](../../ja/skills/api-recon-reference.md) · Español
 
 Recetas grep, plantillas `config.json` y diagnóstico. Ejecuta grep en `js/`. Para paquetes de una línea, opcionalmente usa `js-beautify` o `sed 's/}/}\n/g'`; normalmente basta grep original con ventanas de contexto.
 

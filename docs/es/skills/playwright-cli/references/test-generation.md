@@ -1,6 +1,6 @@
 # Generación de pruebas (planificar → generar → reparar)
 
-[English](../../../../../skills/playwright-cli/references/test-generation.md) · [한국어](../../../../ko/skills/playwright-cli/references/test-generation.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/test-generation.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/test-generation.md) · [日本語](../../../../ja/skills/playwright-cli/references/test-generation.md) · Español
+English · [한국어](../../../../ko/skills/playwright-cli/references/test-generation.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/test-generation.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/test-generation.md) · [日本語](../../../../ja/skills/playwright-cli/references/test-generation.md) · Español
 
 Flujo completo para crear y mantener pruebas Playwright con `playwright-cli`. Cada acción de `playwright-cli` emite TypeScript equivalente; ese código es la materia prima de cada prueba. Las secciones se pueden usar independientemente:
 

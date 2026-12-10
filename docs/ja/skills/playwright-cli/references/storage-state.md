@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/storage-state.md) | [한국어](../../../../ko/skills/playwright-cli/references/storage-state.md) | [简体中文](../../../../zh-Hans/skills/playwright-cli/references/storage-state.md) | [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/storage-state.md) | [日本語](storage-state.md) | [Español](../../../../es/skills/playwright-cli/references/storage-state.md)
+ | [한국어](../../../../ko/skills/playwright-cli/references/storage-state.md) | [简体中文](../../../../zh-Hans/skills/playwright-cli/references/storage-state.md) | [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/storage-state.md) | [日本語](storage-state.md) | [Español](../../../../es/skills/playwright-cli/references/storage-state.md)
 
 <a id="storage-management"></a>
 # ストレージの管理

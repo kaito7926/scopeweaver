@@ -5,7 +5,7 @@ description: Gestionar una plataforma ScopeSentry desplegada mediante MCP (proye
 
 # Guía MCP de ScopeSentry
 
-[English](../../../skills/scopesentry/SKILL.md) · [한국어](../../ko/skills/scopesentry.md) · [简体中文](../../zh-Hans/skills/scopesentry.md) · [繁體中文](../../zh-Hant/skills/scopesentry.md) · [日本語](../../ja/skills/scopesentry.md) · Español
+English · [한국어](../../ko/skills/scopesentry.md) · [简体中文](../../zh-Hans/skills/scopesentry.md) · [繁體中文](../../zh-Hant/skills/scopesentry.md) · [日本語](../../ja/skills/scopesentry.md) · Español
 
 Guía para una instancia ScopeSentry ya desplegada. Conecta con Cursor u otro cliente MCP; no necesitas código local. La referencia coreana está [aquí](../../ko/skills/scopesentry.md).
 

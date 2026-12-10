@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/playwright-tests.md) · [한국어](../../../../ko/skills/playwright-cli/references/playwright-tests.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/playwright-tests.md) · 繁體中文 · [日本語](../../../../ja/skills/playwright-cli/references/playwright-tests.md) · [Español](../../../../es/skills/playwright-cli/references/playwright-tests.md)
+English · [한국어](../../../../ko/skills/playwright-cli/references/playwright-tests.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/playwright-tests.md) · 繁體中文 · [日本語](../../../../ja/skills/playwright-cli/references/playwright-tests.md) · [Español](../../../../es/skills/playwright-cli/references/playwright-tests.md)
 
 <a id="running-playwright-tests"></a>
 

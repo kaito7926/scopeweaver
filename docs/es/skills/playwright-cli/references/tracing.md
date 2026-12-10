@@ -1,6 +1,6 @@
 # Trazas
 
-[English](../../../../../skills/playwright-cli/references/tracing.md) · [한국어](../../../../ko/skills/playwright-cli/references/tracing.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/tracing.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/tracing.md) · [日本語](../../../../ja/skills/playwright-cli/references/tracing.md) · Español
+English · [한국어](../../../../ko/skills/playwright-cli/references/tracing.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/tracing.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/tracing.md) · [日本語](../../../../ja/skills/playwright-cli/references/tracing.md) · Español
 
 Captura trazas detalladas para depuración y análisis. Incluyen instantáneas DOM, capturas, red y registros de consola.
 

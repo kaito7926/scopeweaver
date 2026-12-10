@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/session-management.md) | [한국어](../../../../ko/skills/playwright-cli/references/session-management.md) | [简体中文](../../../../zh-Hans/skills/playwright-cli/references/session-management.md) | [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/session-management.md) | [日本語](session-management.md) | [Español](../../../../es/skills/playwright-cli/references/session-management.md)
+ | [한국어](../../../../ko/skills/playwright-cli/references/session-management.md) | [简体中文](../../../../zh-Hans/skills/playwright-cli/references/session-management.md) | [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/session-management.md) | [日本語](session-management.md) | [Español](../../../../es/skills/playwright-cli/references/session-management.md)
 
 <a id="browser-session-management"></a>
 # ブラウザーのセッション管理

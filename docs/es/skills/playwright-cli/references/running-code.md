@@ -1,6 +1,6 @@
 # Ejecutar código Playwright personalizado
 
-[English](../../../../../skills/playwright-cli/references/running-code.md) · [한국어](../../../../ko/skills/playwright-cli/references/running-code.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/running-code.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/running-code.md) · [日本語](../../../../ja/skills/playwright-cli/references/running-code.md) · Español
+English · [한국어](../../../../ko/skills/playwright-cli/references/running-code.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/running-code.md) · [繁體中文](../../../../zh-Hant/skills/playwright-cli/references/running-code.md) · [日本語](../../../../ja/skills/playwright-cli/references/running-code.md) · Español
 
 Usa `run-code` para ejecutar código Playwright arbitrario en escenarios avanzados no cubiertos por comandos CLI.
 

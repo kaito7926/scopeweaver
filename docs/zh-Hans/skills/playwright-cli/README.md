@@ -1,4 +1,4 @@
-[English](../../../../skills/playwright-cli/SKILL.md) · [한국어](../../../ko/skills/playwright-cli/README.md) · 简体中文 · [繁體中文](../../../zh-Hant/skills/playwright-cli/README.md) · [日本語](../../../ja/skills/playwright-cli/README.md) · [Español](../../../es/skills/playwright-cli/README.md)
+English · [한국어](../../../ko/skills/playwright-cli/README.md) · 简体中文 · [繁體中文](../../../zh-Hant/skills/playwright-cli/README.md) · [日本語](../../../ja/skills/playwright-cli/README.md) · [Español](../../../es/skills/playwright-cli/README.md)
 
 ---
 name: playwright-cli

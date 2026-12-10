@@ -13,9 +13,8 @@
 - [補足の質問](sidequestion/README.md)
 - [補足の質問のコンテキスト予算](sidequestion/CONTEXT_BUDGET.md)
 - [過去の補足の質問の検証](sidequestion/VALIDATION.md)
-- [ScopeSentry MCP のガイド](skills/scopesentry.md)
-- [API 偵察ガイド](skills/api-recon.md)と[参照資料](skills/api-recon-reference.md)
-- [Playwright CLI ガイド](skills/playwright-cli/README.md)
+- [スキル一覧](../SKILLS_INDEX.md) — `skills/` 内の全スキルと出典
+- [ScopeSentry MCP のガイド](skills/scopesentry.md) _(削除済み、記録用コピー)_
 - [上流の変更履歴](../../CHANGELOG.md)
 
 英語のスキルファイルが、引き続き実行用のエントリーです。`docs/{ko,zh-Hans,zh-Hant,ja,es}/skills` の翻訳版は参照用のドキュメントで、追加のスキルとして登録しません。コードの識別子、コマンド、互換性のためのパターンは、6 言語すべてで元の表記を保持します。

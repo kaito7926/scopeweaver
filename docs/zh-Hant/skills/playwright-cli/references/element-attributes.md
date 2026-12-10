@@ -1,4 +1,4 @@
-[English](../../../../../skills/playwright-cli/references/element-attributes.md) · [한국어](../../../../ko/skills/playwright-cli/references/element-attributes.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/element-attributes.md) · 繁體中文 · [日本語](../../../../ja/skills/playwright-cli/references/element-attributes.md) · [Español](../../../../es/skills/playwright-cli/references/element-attributes.md)
+English · [한국어](../../../../ko/skills/playwright-cli/references/element-attributes.md) · [简体中文](../../../../zh-Hans/skills/playwright-cli/references/element-attributes.md) · 繁體中文 · [日本語](../../../../ja/skills/playwright-cli/references/element-attributes.md) · [Español](../../../../es/skills/playwright-cli/references/element-attributes.md)
 
 <a id="inspecting-element-attributes"></a>
 

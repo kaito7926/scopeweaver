@@ -242,14 +242,27 @@ and docs/PROVENANCE.md for source and modification details.
 Strix skill references, copyright their respective contributors.
 Source: https://github.com/usestrix/strix/tree/14cc948c36e90517a774cf32bdfe5d8cd3605b62/strix/skills
 Imported via PhucQuan/scopeweaver@4dff847e4baaf1a8e8a36b3faae5f5055579e43f.
-The severity calibration and fix verification references are under
-skills/strix-analysis/references/. ScopeWeaver adapted the skill entry and
-the fix verification reference for defensive code review.
+Eight strix-* methodology skills are shipped under skills/. The strix-analysis
+derivative and its severity calibration and fix verification references were
+removed by the maintainers and are not shipped.
 Licensed under Apache-2.0. See docs/third_party/STRIX_APACHE-2.0.txt.
 
-Decepticon skill adaptations, copyright 2025 BitterSecurity.
+Decepticon skills, copyright 2025 BitterSecurity.
 Source: https://github.com/BitterSecurity/Decepticon/tree/f5321cc2c64e706adbb51c4271e2e114a4109314/packages/decepticon/decepticon/skills
-Adapted plugins/verifier/bounty-report/SKILL.md and
-standard/dfir/specialist-methods/SKILL.md for ScopeWeaver reporting and
-defensive evidence review. Licensed under Apache-2.0.
+329 SKILL.md packages imported from standard/, shared/, plugins/ and
+benchmark/ into skills/dc-*. Directory names are prefixed and flattened for
+ScopeWeaver's single-level skill loader; skill bodies are preserved and only
+path references were rewritten. Metadata keys outside the agentskills.io
+frontmatter set were dropped. Two upstream skills (plugins/verifier/bounty-report
+and standard/dfir/specialist-methods) additionally informed earlier ScopeWeaver
+adaptations. Licensed under Apache-2.0.
 See docs/third_party/DECEPTICON_APACHE-2.0.txt.
+
+Claude-BugHunter skills, copyright 2026 Sachin Sharma.
+Source: https://github.com/elementalsouls/Claude-BugHunter/tree/d4a12c91b4b9dc0026747212e355a226a00500db/skills
+85 SKILL.md packages imported into skills/cbh-*. Skill prose and references
+are licensed under CC BY 4.0; the bundled scripts are MIT. Directory names were
+prefixed and flattened for ScopeWeaver's single-level skill loader, absent
+references removed from frontmatter, and cross-skill path references rewritten.
+See docs/third_party/CLAUDE-BUGHUNTER_CC-BY-4.0.txt and
+docs/third_party/CLAUDE-BUGHUNTER_MIT.txt.
