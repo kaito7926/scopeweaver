@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
-	"github.com/Autumn-27/artex/chatstate"
+	"github.com/cskwork/scopeweaver/chatstate"
 )
 
 // QueueUndeliveredSteer atomically replaces the warning with one follow-up in

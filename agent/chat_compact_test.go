@@ -3,7 +3,7 @@ package agent
 import (
 	"context"
 	"fmt"
-	"github.com/Autumn-27/artex/chatstate"
+	"github.com/cskwork/scopeweaver/chatstate"
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/transcript"
 	"strings"

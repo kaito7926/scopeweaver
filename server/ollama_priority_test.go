@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"strconv"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/intercept"
 	"github.com/Autumn-27/norma/llm"
 	"sync"
 	"testing"

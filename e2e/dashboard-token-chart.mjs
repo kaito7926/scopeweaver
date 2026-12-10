@@ -12,8 +12,9 @@ import { en as aEn, ko as aKo } from "../web/src/i18n/messages/app.ts";
 import { en as iEn, ko as iKo } from "../web/src/i18n/messages/interface.ts";
 import { en as sEn, ko as sKo } from "../web/src/i18n/messages/settings.ts";
 
-assert.ok(process.env.ARTEX_PG_DSN, "ARTEX_PG_DSN is required; run smoke first against a fresh database");
-const dsn = new URL(process.env.ARTEX_PG_DSN);
+const rawDsn = process.env.SCOPEWEAVER_PG_DSN || process.env.ARTEX_PG_DSN;
+assert.ok(rawDsn, "SCOPEWEAVER_PG_DSN is required; run smoke first against a fresh database");
+const dsn = new URL(rawDsn);
 assert.ok(["postgres:", "postgresql:"].includes(dsn.protocol), "requires a PostgreSQL DSN");
 assert.match(dsn.pathname.slice(1), /^scopeweaver_test_/, "requires a disposable database");
 assert.ok(process.env.SCOPEWEAVER_BINARY, "SCOPEWEAVER_BINARY is required for completed-task coverage");
@@ -77,7 +78,7 @@ async function startServer() {
     child = spawn(isolatedBinary, ["-addr", `127.0.0.1:${port}`, "-data", path.join(runtime, "data"), "-proxy", ""], {
       cwd: runtime,
       // Do not inherit provider credentials, config overrides or skill paths.
-      env: { PATH: process.env.PATH, ARTEX_PG_DSN: dsn.href, ARTEX_CONFIG: config, ARTEX_SKILL_DIR: skills },
+      env: { PATH: process.env.PATH, SCOPEWEAVER_PG_DSN: dsn.href, SCOPEWEAVER_CONFIG: config, SCOPEWEAVER_SKILL_DIR: skills },
       stdio: ["ignore", log, log],
     });
     childDone = new Promise(resolve => {
@@ -181,7 +182,7 @@ try {
   browser = await chromium.launch();
   for (const locale of ["en", "ko"]) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-    await context.addInitScript(([l, t]) => { localStorage.setItem("scopeweaver.locale", l); localStorage.setItem("artex_token", t); }, [locale, token]);
+    await context.addInitScript(([l, t]) => { localStorage.setItem("scopeweaver.locale", l); localStorage.setItem("scopeweaver_token", t); }, [locale, token]);
     const page = await context.newPage(); page.on("pageerror", e => errors.push(`${locale}: ${e.message}`));
     await page.goto(`${base}/dashboard`);
     await page.getByRole("button", { name: `${prefix}-a`, exact: true }).waitFor();

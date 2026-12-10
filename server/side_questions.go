@@ -15,12 +15,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/chatstate"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/llmrec"
-	"github.com/Autumn-27/artex/locale"
-	"github.com/Autumn-27/artex/sidequestion"
+	"github.com/cskwork/scopeweaver/agent"
+	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/llmrec"
+	"github.com/cskwork/scopeweaver/locale"
+	"github.com/cskwork/scopeweaver/sidequestion"
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/transcript"
 )
@@ -56,7 +56,11 @@ func bindSideProvider(p llm.Provider, cfg agent.Config, id int64, name string) l
 
 func (s *Server) initSideQuestions() {
 	s.side = &sideQuestionState{contextPending: map[string]pendingChatContext{}, pending: map[string]sidequestion.Snapshot{}, latest: map[string]sidequestion.Snapshot{}, seen: map[string][2]int64{}, runs: map[string]sideRun{}, done: make(chan struct{})}
-	if n, err := strconv.Atoi(os.Getenv("ARTEX_BTW_MAX_OUTPUT_TOKENS")); err == nil && n >= 256 && n <= 32768 {
+	btwLimit := os.Getenv("SCOPEWEAVER_BTW_MAX_OUTPUT_TOKENS")
+	if btwLimit == "" {
+		btwLimit = os.Getenv("ARTEX_BTW_MAX_OUTPUT_TOKENS")
+	}
+	if n, err := strconv.Atoi(btwLimit); err == nil && n >= 256 && n <= 32768 {
 		s.side.outputTokens = n
 	}
 	if s.m.pg == nil {
@@ -291,7 +295,7 @@ func (s *Server) sideParent(w http.ResponseWriter, r *http.Request, kind string)
 			writeErr(w, 404, locale.Text(responseLanguage(w), "intent not found"))
 			return p, false
 		}
-		if n.State == "stopped" {
+		if n.State == "stopped" || n.State == db.StateIntentDeleted {
 			writeErr(w, 409, locale.Text(responseLanguage(w), "Worker has been deleted"))
 			return p, false
 		}

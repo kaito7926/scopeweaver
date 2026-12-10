@@ -13,10 +13,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/chatstate"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/agent"
+	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/locale"
 )
 
 const (
@@ -607,7 +607,10 @@ func (s *Server) pumpLocked(agentKey string) {
 	for s.triggerActive[agentKey] < limit && len(s.triggerQ[agentKey]) > 0 {
 		item := s.nextTriggerRun(agentKey, cfg)
 		s.triggerActive[agentKey]++
-		go s.runAndPump(agentKey, item)
+		if !s.startBackgroundWork(func() { s.runAndPump(agentKey, item) }) {
+			s.triggerActive[agentKey]--
+			return
+		}
 	}
 }
 

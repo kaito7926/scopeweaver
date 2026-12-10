@@ -1,6 +1,6 @@
 # 긴 곁가지 대화와 맥락 예산
 
-[English](../../../sidequestion/CONTEXT_BUDGET.md)
+[English](../../../sidequestion/CONTEXT_BUDGET.md) · 한국어 · [简体中文](../../zh-Hans/sidequestion/CONTEXT_BUDGET.md) · [繁體中文](../../zh-Hant/sidequestion/CONTEXT_BUDGET.md) · [日本語](../../ja/sidequestion/CONTEXT_BUDGET.md) · [Español](../../es/sidequestion/CONTEXT_BUDGET.md)
 
 2026-09-11 원본 수정 기록입니다. 이전 구현은 요청 JSON 글자 수를 토큰 수로 간주하고 주 작업의 32K 출력 예약을 이어받았습니다. HTML, JavaScript와 도구 결과가 많으면 정상 곁가지 질문도 너무 일찍 거부했습니다.
 
@@ -17,7 +17,7 @@ ARTEX는 독립 출력 예산, 최근 내용과 누적 요약, 제한된 복구 
 ## 요청 예산과 실행
 
 - norma의 내용 블록 UTF-8 바이트 추정과 4/3 여유분을 사용하고 시스템 지침, 도구 스키마, 메시지 포장 비용을 더합니다. 모델의 정확한 토큰 수는 아닙니다.
-- 곁가지 출력은 기본 최대 8192토큰이며 주 설정의 출력 상한도 넘지 않습니다. 서버 환경 변수 `ARTEX_BTW_MAX_OUTPUT_TOKENS`로 256~32768 상한을 지정할 수 있습니다. 제품 기본 모델이나 주 작업 매개변수는 바꾸지 않습니다.
+- 곁가지 출력은 기본 최대 8192토큰이며 주 설정의 출력 상한도 넘지 않습니다. 서버 환경 변수 `SCOPEWEAVER_BTW_MAX_OUTPUT_TOKENS`로 256~32768 상한을 지정할 수 있습니다. 제품 기본 모델이나 주 작업 매개변수는 바꾸지 않습니다.
 - 입력 예산은 맥락 창에서 출력 상한과 안전 여유를 뺀 값입니다. 창을 모르면 플랫폼 기본 200K를 씁니다. 안전 여유는 창의 5%이며 최소 128, 최대 8192토큰입니다.
 - 성공 문답은 순번 오름차순으로 최대 20쌍씩 읽습니다. 원문 최대 20쌍을 유지하며 입력 예산의 1/4, 최대 16K토큰을 사용합니다.
 - 초과 문답은 출처와 맥락 시각을 포함한 누적 요약으로 반영합니다. 과거 어시스턴트 답변은 새 도구 증거가 아니며 충돌 시 최신 주 스냅샷을 우선합니다.
@@ -52,7 +52,7 @@ POST는 요청을 받아 반환한 뒤 백그라운드에서 준비/압축하며
 
 ```sh
 go test -race ./sidequestion ./db ./server -run 'TestSide|TestCheckpoint|TestSnapshot|TestBuildRequest|TestService|MainSide|TestTaskArchive' -count=1
-go build ./cmd/artex
+go build ./cmd/scopeweaver
 npx tsc --noEmit
 npm run build -- --webpack
 ```

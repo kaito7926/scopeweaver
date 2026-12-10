@@ -1,10 +1,10 @@
 package agent
 
 import (
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"strings"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/cskwork/scopeweaver/db"
 )
 
 // constraintBlock renders this task's operation constraints (task_constraints) as a

@@ -1,6 +1,6 @@
 # Multiple traffic records as finding evidence
 
-[한국어](ko/traffic-evidence.md)
+English · [한국어](ko/traffic-evidence.md) · [简体中文](zh-Hans/traffic-evidence.md) · [繁體中文](zh-Hant/traffic-evidence.md) · [日本語](ja/traffic-evidence.md) · [Español](es/traffic-evidence.md)
 
 Finding details support selecting traffic across pages, assigning roles and notes, ordering records, and removing bindings. The traffic page also lets you select multiple records and attach them to an existing finding. Evidence inherited from another task is read only; edit it in the source task.
 
@@ -86,10 +86,10 @@ Archive v3 collects snapshots and bodies by finding bindings, independently of o
 
 ## Verification and boundaries
 
-Use a separate, freshly created PostgreSQL test database for each package through `ARTEX_PG_DSN`, so leftover task/model fixtures do not start background work. Run complete relevant packages and confirm missing configuration did not cause skips:
+Use a separate, freshly created PostgreSQL test database for each package through `SCOPEWEAVER_PG_DSN`, so leftover task/model fixtures do not start background work. Run complete relevant packages and confirm missing configuration did not cause skips:
 
 ```sh
-# Set ARTEX_PG_DSN to the package's isolated database before each run.
+# Set SCOPEWEAVER_PG_DSN to the package's isolated database before each run.
 # Explicit configuration failures must fail the test.
 go test ./<package> -count=1
 go test -race -p 1 ./evidence ./db ./agent ./server -run 'TestEvidence|TestFindingTraffic|TestFindingEvidence|TestReportFindingAtomicContract|TestTaskArchive'

@@ -28,7 +28,7 @@ jobs:
           --health-cmd "pg_isready -U scopeweaver_test -d scopeweaver_test_e2e"
           --health-interval 5s --health-timeout 3s --health-retries 10
     env:
-      ARTEX_PG_DSN: postgres://scopeweaver_test:test_only_password@localhost:5432/scopeweaver_test_e2e?sslmode=disable
+      SCOPEWEAVER_PG_DSN: postgres://scopeweaver_test:test_only_password@localhost:5432/scopeweaver_test_e2e?sslmode=disable
       SCOPEWEAVER_URL: http://127.0.0.1:8787
     steps:
       - uses: actions/checkout@v7
@@ -48,7 +48,7 @@ jobs:
           (cd web && npm ci && npm run build:static)
           mkdir -p server/webui/dist
           rsync -a --delete web/out/ server/webui/dist/
-          go build -tags embedui -o "$RUNNER_TEMP/scopeweaver" ./cmd/artex
+          go build -tags embedui -o "$RUNNER_TEMP/scopeweaver" ./cmd/scopeweaver
       - name: Install browser
         working-directory: e2e
         run: npm ci && npx playwright install --with-deps chromium

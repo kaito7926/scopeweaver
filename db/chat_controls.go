@@ -12,8 +12,8 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/Autumn-27/artex/chatstate"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/locale"
 )
 
 func chatID() string {

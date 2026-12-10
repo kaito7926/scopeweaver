@@ -1,4 +1,5 @@
-const TOKEN_KEY = "artex_token";
+const TOKEN_KEY = "scopeweaver_token";
+const LEGACY_TOKEN_KEY = "artex_token";
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60; // Seven days in seconds.
 
 export interface CurrentUser {
@@ -14,18 +15,26 @@ export const auth = {
   getToken(): string | null {
     if (typeof window === "undefined") return null;
     // Mock mode returns a fake token without real authentication so route guards allow the demo.
-    return localStorage.getItem(TOKEN_KEY) ?? (process.env.NEXT_PUBLIC_MOCK === "1" ? "mock-demo" : null);
+    return (
+      localStorage.getItem(TOKEN_KEY) ??
+      localStorage.getItem(LEGACY_TOKEN_KEY) ??
+      (process.env.NEXT_PUBLIC_MOCK === "1" ? "mock-demo" : null)
+    );
   },
 
   setToken(token: string): void {
     localStorage.setItem(TOKEN_KEY, token);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
     // Write the cookie synchronously for Next.js server middleware.
     document.cookie = `${TOKEN_KEY}=${encodeURIComponent(token)}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+    document.cookie = `${LEGACY_TOKEN_KEY}=; path=/; max-age=0`;
   },
 
   clearToken(): void {
     localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
     document.cookie = `${TOKEN_KEY}=; path=/; max-age=0`;
+    document.cookie = `${LEGACY_TOKEN_KEY}=; path=/; max-age=0`;
   },
 
   // Read JWT sub for display only; this does not verify signatures.

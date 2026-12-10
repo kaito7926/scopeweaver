@@ -6,7 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"io"
 	"net/http"
 	"os"

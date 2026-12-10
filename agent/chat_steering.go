@@ -2,7 +2,7 @@ package agent
 
 import (
 	"context"
-	"github.com/Autumn-27/artex/chatstate"
+	"github.com/cskwork/scopeweaver/chatstate"
 	"github.com/Autumn-27/norma/harness"
 	"github.com/Autumn-27/norma/llm"
 )

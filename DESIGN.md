@@ -1,11 +1,14 @@
 # ScopeWeaver landing — DESIGN.md
 
+English · [한국어](docs/ko/DESIGN.md) · [简体中文](docs/zh-Hans/DESIGN.md) · [繁體中文](docs/zh-Hant/DESIGN.md) · [日本語](docs/ja/DESIGN.md) · [Español](docs/es/DESIGN.md)
+
 <!-- impeccable:design-schema 1 -->
 
 Static GitHub Pages landing page for ScopeWeaver. English is the default
-(`landing/index.html`); Korean is a peer (`landing/ko/index.html`). Plain
+(`landing/index.html`); Korean, Simplified Chinese, Traditional Chinese, Japanese and Spanish are peers
+(`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`). Plain
 HTML/CSS/JS, no framework, no CDN, no tracker, no backend. Served under the
-project base `/scopeweaver/` (and `/scopeweaver/ko/`) with relative asset paths.
+project base `/scopeweaver/` (and its language subdirectories) with relative asset paths.
 
 ## Mode
 
@@ -69,8 +72,8 @@ Single column of hairline-separated sections, varying density deliberately:
    archive) with copyable commands and the five platform-archive chips + GHCR.
 5. **Requirements** — four hairline cells: PostgreSQL, a separately configured
    model provider, Node.js 22+ for the adapter, an explicitly authorized target.
-6. **Limits & credits** — a plain limits list (authorized penetration testing or bug bounty hunting only; backend CI
-   red on one inherited test; no production/effectiveness claims; unverified
+6. **Limits & credits** — a plain limits list (authorized testing only; the historical inherited scope-overview mismatch fixed in `75a706d`
+   (see [verification](docs/VERIFICATION.md), without a current whole-suite success claim); no production/effectiveness claims; unverified
    Docker/Windows; npm audit findings; adapter tests use local fixtures and
    live coding-agent-to-provider execution is not independently verified, linked
    to VERIFICATION) beside the deidentified
@@ -108,7 +111,7 @@ Every screenshot is captioned fictional demo data. The owner-workflow paragraph
 is deidentified orchestration evidence only — no targets, findings, messages,
 model usage or credentials. Claims trace to README, the adapter README,
 PROVENANCE, VERIFICATION and the v0.1.0 changelog. ScopeWeaver is a derivative of
-ARTEX under AGPL-3.0; usage is restricted to authorized penetration testing or bug bounty hunting.
+ARTEX under AGPL-3.0; usage is for authorized penetration testing or bug bounty hunting within approved scope.
 
 ## Verification performed (build-time, non-browser)
 

@@ -6,7 +6,7 @@ const currentYear = new Date().getFullYear();
 export const APP_CONFIG = {
   name: "ScopeWeaver",
   version: packageJson.version,
-  copyright: `© ${currentYear}, ScopeWeaver. Based on ARTEX by Autumn-27.`,
+  copyright: `© ${currentYear}, ScopeWeaver.`,
   meta: {
     get title() { return swt("interface.m2410"); },
     get description() { return swt("interface.m2411"); },

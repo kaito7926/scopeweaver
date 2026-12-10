@@ -3,9 +3,9 @@ package server
 import (
 	"context"
 	"crypto/rand"
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/chatstate"
-	"github.com/Autumn-27/artex/sidequestion"
+	"github.com/cskwork/scopeweaver/agent"
+	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/sidequestion"
 	"strconv"
 	"time"
 )

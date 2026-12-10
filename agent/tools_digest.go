@@ -10,10 +10,10 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"sort"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/cskwork/scopeweaver/db"
 	actool "github.com/Autumn-27/norma/tool"
 )
 
@@ -161,6 +161,6 @@ func (t *ToolSet) expandDigest() actool.CoreTool {
 				out["inherited"] = true
 				out["source_task_id"] = srcTaskID
 			}
-			return jsonResult(out)
+			return t.withdrawnResult(out)
 		})
 }

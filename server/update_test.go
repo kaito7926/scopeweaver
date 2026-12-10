@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/selfupdate"
+	"github.com/cskwork/scopeweaver/selfupdate"
 )
 
 // releaseCache protects the unauthenticated GitHub quota of 60 requests/hour/IP.

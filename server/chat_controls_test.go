@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/chatstate"
+	"github.com/cskwork/scopeweaver/chatstate"
 )
 
 func TestChatInputPatchAttachmentManifest(t *testing.T) {

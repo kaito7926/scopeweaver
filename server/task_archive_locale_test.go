@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/locale"
 )
 
 func TestTaskTrancheBilingualValidation(t *testing.T) {

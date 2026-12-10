@@ -1,16 +1,22 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ScopeWeaver — 허가된 침투 테스트 및 버그 바운티용 자체 호스팅 콘솔</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>ScopeWeaver — 멀티 에이전트 보안 연구용 자체 호스팅 콘솔</title>
     <meta
       name="description"
-      content="ScopeWeaver는 목표 설계, 자율 에이전트, 자산 범위, 커버리지, 기록된 발견 항목을 하나의 검토 화면으로 묶는 자체 호스팅 콘솔입니다. 허가된 침투 테스트 또는 버그 바운티 활동을 위한 도구입니다. Go 백엔드, 내장 Next.js, PostgreSQL. ARTEX 파생, AGPL-3.0."
+      content="ScopeWeaver는 목표 설계, 자율 에이전트, 자산 범위, 커버리지, 기록된 발견 항목을 하나의 검토 화면으로 묶는 자체 호스팅 콘솔입니다. 허가된 침투 테스트 또는 버그 바운티 활동을 위한 도구입니다. Go 백엔드, 내장 Next.js, PostgreSQL. AGPL-3.0 라이선스."
     />
     <link rel="canonical" href="https://cskwork.github.io/scopeweaver/ko/" />
     <link rel="alternate" hreflang="en" href="https://cskwork.github.io/scopeweaver/" />
     <link rel="alternate" hreflang="ko" href="https://cskwork.github.io/scopeweaver/ko/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://cskwork.github.io/scopeweaver/zh-Hans/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://cskwork.github.io/scopeweaver/zh-Hant/" />
+    <link rel="alternate" hreflang="ja" href="https://cskwork.github.io/scopeweaver/ja/" />
+    <link rel="alternate" hreflang="es" href="https://cskwork.github.io/scopeweaver/es/" />
     <link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/scopeweaver/" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
 
@@ -18,7 +24,7 @@
     <meta property="og:site_name" content="ScopeWeaver" />
     <meta
       property="og:title"
-      content="ScopeWeaver — 허가된 침투 테스트 및 버그 바운티용 자체 호스팅 콘솔"
+      content="ScopeWeaver — 멀티 에이전트 보안 연구용 자체 호스팅 콘솔"
     />
     <meta
       property="og:description"
@@ -49,35 +55,46 @@
           ScopeWeaver
         </a>
 
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="메뉴"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 6h18M3 12h18M3 18h18" />
-          </svg>
-        </button>
-
-        <nav class="primary-nav" id="primary-nav" aria-label="주요 메뉴">
-          <a href="#walkthrough">둘러보기</a>
-          <a href="#bridge">에이전트 연동</a>
-          <a href="#install">설치</a>
-          <a href="#requirements">준비물</a>
-          <a href="#limits">한계</a>
+        <nav class="primary-nav" aria-label="주요 메뉴">
+          <button
+            class="nav-toggle"
+            type="button"
+            popovertarget="primary-nav"
+            popovertargetaction="toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="메뉴"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+            <span class="nav-toggle__label">메뉴</span>
+          </button>
+          <ul class="primary-nav__list" id="primary-nav" popover="auto">
+            <li><a href="#walkthrough">둘러보기</a></li>
+            <li><a href="#bridge">에이전트 연동</a></li>
+            <li><a href="#install">설치</a></li>
+            <li><a href="#requirements">준비물</a></li>
+            <li><a href="#limits">한계</a></li>
+          </ul>
         </nav>
 
-        <div class="header-tools has-nav">
-          <div class="lang-switch" role="group" aria-label="언어">
-            <a href="../" lang="en" hreflang="en">EN</a>
-            <span aria-current="true">한국어</span>
-          </div>
+        <div class="header-tools">
+          <details class="lang-switch language-menu">
+            <summary aria-label="언어">한국어</summary>
+            <div class="language-options">
+              <a href="../" lang="en" hreflang="en">English</a>
+              <span aria-current="page">한국어</span>
+              <a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+              <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+              <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+              <a href="../es/" lang="es" hreflang="es">Español</a>
+            </div>
+          </details>
           <a
             class="ghlink"
             href="https://github.com/cskwork/scopeweaver"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z" />
@@ -88,7 +105,7 @@
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <!-- ============ HERO ============ -->
       <section class="hero">
         <div class="wrap hero__inner">
@@ -106,7 +123,7 @@
               <a
                 class="btn btn--primary"
                 href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0"
-                rel="noopener"
+                rel="noopener noreferrer"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
@@ -117,23 +134,23 @@
             </div>
             <p class="hero__stack">
               <strong>Go 백엔드 · 내장 Next.js · PostgreSQL.</strong>
-              <a href="https://github.com/Autumn-27/ARTEX" rel="noopener">ARTEX</a>에서
-              파생, AGPL-3.0 라이선스.
+              AGPL-3.0 오픈소스 라이선스.
             </p>
           </div>
 
           <div class="hero__media">
             <figure class="shot">
               <div class="shot__frame">
-                <div class="shot__bar" aria-hidden="true">
-                  <i></i><i></i><i></i>
-                  <span>localhost:8787 · 대시보드</span>
+                <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">localhost:8787 · 대시보드</span>
+                  <button class="shot__zoom" type="button" aria-label="스크린샷 확대: localhost:8787 · 대시보드">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>확대</span>
+                  </button>
                 </div>
                 <picture>
-                  <source
-                    media="(min-width: 700px)"
-                    srcset="../assets/img/ko-dashboard-1440.webp"
-                  />
+                  <source media="(min-width: 700px)" srcset="../assets/img/ko-dashboard-1440.webp" type="image/webp" width="1440" height="1000" />
                   <img
                     src="../assets/img/ko-dashboard-960.webp"
                     width="1440"
@@ -152,7 +169,7 @@
       </section>
 
       <!-- ============ WALKTHROUGH ============ -->
-      <section class="section" id="walkthrough" aria-labelledby="walk-h">
+      <section class="section" id="walkthrough" aria-labelledby="walk-h" tabindex="-1">
         <div class="wrap">
           <div class="section__head">
             <h2 id="walk-h">하나의 작업을 실제 화면으로 따라가기</h2>
@@ -164,58 +181,93 @@
             </p>
           </div>
 
-          <div class="walk">
+          <div class="walk-wrap"><div class="walk">
             <div class="walk__media">
               <figure class="tabpanel" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0">
                 <div class="shot__frame">
-                  <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>대시보드</span></div>
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">대시보드</span>
+                  <button class="shot__zoom" type="button" aria-label="스크린샷 확대: 대시보드">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>확대</span>
+                  </button>
+                </div>
                   <picture>
-                    <source media="(min-width: 700px)" srcset="../assets/img/ko-dashboard-1440.webp" />
-                    <img src="../assets/img/ko-dashboard-960.webp" width="1440" height="1000" alt="작업 개요와 최근 에이전트 활동이 보이는 대시보드." />
+                    <source media="(min-width: 700px)" srcset="../assets/img/ko-dashboard-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/ko-dashboard-960.webp" width="1440" height="1000" alt="작업 개요와 최근 에이전트 활동이 보이는 대시보드." loading="lazy" decoding="async" />
                   </picture>
                 </div>
                 <figcaption class="demo">가상의 데모 데이터 — 실제 시스템을 스캔한 결과가 아닙니다.</figcaption>
               </figure>
 
-              <figure class="tabpanel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" tabindex="0" hidden>
+              <figure class="tabpanel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden="until-found">
                 <div class="shot__frame">
-                  <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>작업</span></div>
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">작업</span>
+                  <button class="shot__zoom" type="button" aria-label="스크린샷 확대: 작업">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>확대</span>
+                  </button>
+                </div>
                   <picture>
-                    <source media="(min-width: 700px)" srcset="../assets/img/ko-tasks-1440.webp" />
-                    <img src="../assets/img/ko-tasks-960.webp" width="1440" height="1000" alt="상태와 에이전트 수, 작업별 탐색 화면이 보이는 작업 목록." />
+                    <source media="(min-width: 700px)" srcset="../assets/img/ko-tasks-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/ko-tasks-960.webp" width="1440" height="1000" alt="상태와 에이전트 수, 작업별 탐색 화면이 보이는 작업 목록." loading="lazy" decoding="async" />
                   </picture>
                 </div>
                 <figcaption class="demo">가상의 데모 데이터 — 실제 시스템을 스캔한 결과가 아닙니다.</figcaption>
               </figure>
 
-              <figure class="tabpanel" id="panel-findings" role="tabpanel" aria-labelledby="tab-findings" tabindex="0" hidden>
+              <figure class="tabpanel" id="panel-findings" role="tabpanel" aria-labelledby="tab-findings" hidden="until-found">
                 <div class="shot__frame">
-                  <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>발견 항목</span></div>
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">발견 항목</span>
+                  <button class="shot__zoom" type="button" aria-label="스크린샷 확대: 발견 항목">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>확대</span>
+                  </button>
+                </div>
                   <picture>
-                    <source media="(min-width: 700px)" srcset="../assets/img/ko-findings-1440.webp" />
-                    <img src="../assets/img/ko-findings-960.webp" width="1440" height="1000" alt="기록된 증거와 보고서 상세가 보이는 발견 항목 목록." />
+                    <source media="(min-width: 700px)" srcset="../assets/img/ko-findings-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/ko-findings-960.webp" width="1440" height="1000" alt="기록된 증거와 보고서 상세가 보이는 발견 항목 목록." loading="lazy" decoding="async" />
                   </picture>
                 </div>
                 <figcaption class="demo">가상의 데모 데이터 — 실제 시스템을 스캔한 결과가 아닙니다.</figcaption>
               </figure>
 
-              <figure class="tabpanel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" hidden>
+              <figure class="tabpanel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden="until-found">
                 <div class="shot__frame">
-                  <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>시스템 설정</span></div>
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">시스템 설정</span>
+                  <button class="shot__zoom" type="button" aria-label="스크린샷 확대: 시스템 설정">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>확대</span>
+                  </button>
+                </div>
                   <picture>
-                    <source media="(min-width: 700px)" srcset="../assets/img/ko-settings-1440.webp" />
-                    <img src="../assets/img/ko-settings-960.webp" width="1440" height="1000" alt="작업 동시 실행 수와 버전·업데이트가 보이는 시스템 설정." />
+                    <source media="(min-width: 700px)" srcset="../assets/img/ko-settings-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/ko-settings-960.webp" width="1440" height="1000" alt="작업 동시 실행 수와 버전·업데이트가 보이는 시스템 설정." loading="lazy" decoding="async" />
                   </picture>
                 </div>
                 <figcaption class="demo">가상의 데모 데이터 — 실제 시스템을 스캔한 결과가 아닙니다.</figcaption>
               </figure>
 
-              <figure class="tabpanel" id="panel-llm" role="tabpanel" aria-labelledby="tab-llm" tabindex="0" hidden>
+              <figure class="tabpanel" id="panel-llm" role="tabpanel" aria-labelledby="tab-llm" hidden="until-found">
                 <div class="shot__frame">
-                  <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>LLM · 신규</span></div>
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">LLM · 신규</span>
+                  <button class="shot__zoom" type="button" aria-label="스크린샷 확대: LLM · 신규">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>확대</span>
+                  </button>
+                </div>
                   <picture>
-                    <source media="(min-width: 700px)" srcset="../assets/img/ko-llm-templates-1440.webp" />
-                    <img src="../assets/img/ko-llm-templates-960.webp" width="1440" height="1000" alt="GLM-5.3 공급자 템플릿이 있는 LLM 설정 화면." />
+                    <source media="(min-width: 700px)" srcset="../assets/img/ko-llm-templates-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/ko-llm-templates-960.webp" width="1440" height="1000" alt="GLM-5.3 공급자 템플릿이 있는 LLM 설정 화면." loading="lazy" decoding="async" />
                   </picture>
                 </div>
                 <figcaption class="demo">가상의 데모 데이터 — 실제 시스템을 스캔한 결과가 아닙니다.</figcaption>
@@ -223,33 +275,34 @@
             </div>
 
             <div class="tablist" role="tablist" aria-orientation="vertical" aria-label="제품 화면">
-              <button class="tab" id="tab-dashboard" role="tab" aria-selected="true" aria-controls="panel-dashboard" tabindex="0">
+              <button class="tab" id="tab-dashboard" role="tab" aria-selected="true" aria-controls="panel-dashboard" tabindex="0" type="button">
                 <span class="tab__title"><span class="tab__step">개요</span> 대시보드</span>
                 <span class="tab__desc">모든 작업과 에이전트, 최근 활동이 한 화면에 모입니다. 빈 화면이 아니라 현재 작업 상태에서 시작합니다.</span>
               </button>
-              <button class="tab" id="tab-tasks" role="tab" aria-selected="false" aria-controls="panel-tasks" tabindex="-1">
+              <button class="tab" id="tab-tasks" role="tab" aria-selected="false" aria-controls="panel-tasks" tabindex="-1" type="button">
                 <span class="tab__title"><span class="tab__step">탐색</span> 작업</span>
                 <span class="tab__desc">플래너가 탐색 그래프를 읽고 한 번에 하나의 인텐트를 보냅니다. 워커는 인텐트 하나를 받아 실제 도구를 실행하고, 새 자산·사실·발견 항목을 두 그래프에 기록합니다.</span>
               </button>
-              <button class="tab" id="tab-findings" role="tab" aria-selected="false" aria-controls="panel-findings" tabindex="-1">
+              <button class="tab" id="tab-findings" role="tab" aria-selected="false" aria-controls="panel-findings" tabindex="-1" type="button">
                 <span class="tab__title"><span class="tab__step">검토</span> 발견 항목</span>
                 <span class="tab__desc">발견 항목은 증거와 보고서를 유지합니다. 사람이 승인하거나 개입하며, 재검증 탭은 원래 작업을 다시 시작하지 않고 별도 세션으로 상태를 갱신합니다.</span>
               </button>
-              <button class="tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1">
+              <button class="tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" type="button">
                 <span class="tab__title"><span class="tab__step">설정</span> 시스템 설정</span>
                 <span class="tab__desc">작업당 워커 에이전트 수(기본 3), 인터페이스 언어, 앱 내 버전·업데이트 제어를 실행 중인 백엔드에서 바로 설정합니다.</span>
               </button>
-              <button class="tab" id="tab-llm" role="tab" aria-selected="false" aria-controls="panel-llm" tabindex="-1">
+              <button class="tab" id="tab-llm" role="tab" aria-selected="false" aria-controls="panel-llm" tabindex="-1" type="button">
                 <span class="tab__title"><span class="tab__step">공급자</span> LLM 템플릿</span>
                 <span class="tab__desc">LLM → 신규 화면에 GLM-5.3 설정 템플릿이 들어 있습니다. API 키는 직접 입력하며, 템플릿 선택만으로는 저장·활성화되거나 공급자에 연결되지 않습니다.</span>
               </button>
             </div>
           </div>
+</div>
         </div>
       </section>
 
       <!-- ============ AGENT BRIDGE ============ -->
-      <section class="section band-dark" id="bridge" aria-labelledby="bridge-h">
+      <section class="section section--deferred band-dark" id="bridge" aria-labelledby="bridge-h" tabindex="-1">
         <div class="wrap">
           <div class="section__head">
             <h2 id="bridge-h">코딩 에이전트로 조작하기</h2>
@@ -260,7 +313,7 @@
             </p>
           </div>
 
-          <div class="bridge">
+          <div class="bridge-wrap"><div class="bridge">
             <div class="bridge__body">
               <p class="agent-line">
                 <strong>대체가 아니라 제어 인터페이스입니다.</strong>
@@ -271,40 +324,49 @@
               </p>
 
               <div class="agent-tabs" role="tablist" aria-label="코딩 에이전트">
-                <button class="agent-tab" id="at-claude" role="tab" aria-selected="true" aria-controls="ap-claude" tabindex="0">Claude Code</button>
-                <button class="agent-tab" id="at-codex" role="tab" aria-selected="false" aria-controls="ap-codex" tabindex="-1">Codex</button>
-                <button class="agent-tab" id="at-pi" role="tab" aria-selected="false" aria-controls="ap-pi" tabindex="-1">Pi</button>
+                <button class="agent-tab" id="at-claude" role="tab" aria-selected="true" aria-controls="ap-claude" tabindex="0" type="button">Claude Code</button>
+                <button class="agent-tab" id="at-codex" role="tab" aria-selected="false" aria-controls="ap-codex" tabindex="-1" type="button">Codex</button>
+                <button class="agent-tab" id="at-pi" role="tab" aria-selected="false" aria-controls="ap-pi" tabindex="-1" type="button">Pi</button>
               </div>
 
               <div class="agent-panel" id="ap-claude" role="tabpanel" aria-labelledby="at-claude" tabindex="0">
                 <div class="codeblock">
-                  <button class="copy-btn" type="button" data-copy-target="#code-claude" aria-label="복사">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg>
-                    <span class="copy-btn__text">복사</span>
-                  </button>
-                  <code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code>
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="code-claude" data-copy-target="#code-claude" aria-label="복사">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">복사</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Claude Code 어댑터 명령"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scopeweaver \
+  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
                 </div>
               </div>
 
-              <div class="agent-panel" id="ap-codex" role="tabpanel" aria-labelledby="at-codex" tabindex="0" hidden>
+              <div class="agent-panel" id="ap-codex" role="tabpanel" aria-labelledby="at-codex" hidden="until-found">
                 <div class="codeblock">
-                  <button class="copy-btn" type="button" data-copy-target="#code-codex" aria-label="복사">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg>
-                    <span class="copy-btn__text">복사</span>
-                  </button>
-                  <code id="code-codex"><span class="tok-cmd">codex</span> mcp add scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code>
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="code-codex" data-copy-target="#code-codex" aria-label="복사">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">복사</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Codex 어댑터 명령"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scopeweaver \
+  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
                 </div>
               </div>
 
-              <div class="agent-panel" id="ap-pi" role="tabpanel" aria-labelledby="at-pi" tabindex="0" hidden>
+              <div class="agent-panel" id="ap-pi" role="tabpanel" aria-labelledby="at-pi" hidden="until-found">
                 <div class="codeblock">
-                  <button class="copy-btn" type="button" data-copy-target="#code-pi" aria-label="복사">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg>
-                    <span class="copy-btn__text">복사</span>
-                  </button>
-                  <code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scopeweaver/adapters/agent/pi-extension.js</code>
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="code-pi" data-copy-target="#code-pi" aria-label="복사">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">복사</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Pi 어댑터 명령"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scopeweaver/adapters/agent/pi-extension.js</code></pre>
                 </div>
               </div>
 
@@ -335,18 +397,18 @@
                     width="390"
                     height="844"
                     alt="좁은 너비에서 작업 개요를 보여주는, 모바일 브라우저의 ScopeWeaver."
-                    loading="lazy"
-                  />
+                    loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="demo">모바일 화면 · 가상의 데모 데이터.</figcaption>
               </figure>
             </div>
           </div>
+</div>
         </div>
       </section>
 
       <!-- ============ INSTALL ============ -->
-      <section class="section" id="install" aria-labelledby="install-h">
+      <section class="section section--deferred" id="install" aria-labelledby="install-h" tabindex="-1">
         <div class="wrap install">
           <div class="section__head">
             <h2 id="install-h">로컬에서 설치하고 실행하기</h2>
@@ -362,14 +424,19 @@
               <span class="path__tag">권장</span>
               <h3>원클릭 스크립트</h3>
               <p>저장소를 복제하고 설치 스크립트를 실행하면 Docker를 감지해 전체 Docker 방식 또는 로컬 빌드를 선택할 수 있습니다.</p>
-              <div class="code-light">
-                <button class="copy-btn" type="button" data-copy-target="#inst-script" aria-label="복사">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg>
-                  <span class="copy-btn__text">복사</span>
-                </button>
-                <code id="inst-script"><span class="tok-cmd">git</span> clone https://github.com/cskwork/scopeweaver.git
+              <div class="path__footer">
+<div class="code-light">
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="inst-script" data-copy-target="#inst-script" aria-label="복사">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">복사</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="원클릭 설치 스크립트 명령"><code id="inst-script"><span class="tok-cmd">git</span> clone https://github.com/cskwork/scopeweaver.git
 <span class="tok-cmd">cd</span> scopeweaver
-<span class="tok-cmd">./install.sh</span></code>
+<span class="tok-cmd">./install.sh</span></code></pre>
+                </div>
               </div>
             </article>
 
@@ -377,13 +444,18 @@
               <span class="path__tag">docker</span>
               <h3>Docker Compose</h3>
               <p><code>.env</code>에 Postgres 비밀번호를 설정합니다. Compose가 소스에서 이미지를 빌드하고 Postgres를 함께 실행합니다.</p>
-              <div class="code-light">
-                <button class="copy-btn" type="button" data-copy-target="#inst-docker" aria-label="복사">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg>
-                  <span class="copy-btn__text">복사</span>
-                </button>
-                <code id="inst-docker"><span class="tok-cmd">cp</span> .env.example .env
-<span class="tok-cmd">docker</span> compose up -d --build</code>
+              <div class="path__footer">
+<div class="code-light">
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="inst-docker" data-copy-target="#inst-docker" aria-label="복사">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">복사</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Docker Compose 설치 명령"><code id="inst-docker"><span class="tok-cmd">cp</span> .env.example .env
+<span class="tok-cmd">docker</span> compose up -d --build</code></pre>
+                </div>
               </div>
             </article>
 
@@ -391,14 +463,18 @@
               <span class="path__tag">사전 빌드</span>
               <h3>릴리스 아카이브</h3>
               <p>플랫폼 아카이브를 내려받아 데이터베이스 연결을 채우고, 슈퍼바이저 스크립트로 실행합니다.</p>
-              <div class="code-light">
-                <button class="copy-btn" type="button" data-copy-target="#inst-bin" aria-label="복사">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg>
-                  <span class="copy-btn__text">복사</span>
-                </button>
-                <code id="inst-bin"><span class="tok-cmd">cp</span> config.example.json config.json
-<span class="tok-cmd">./start.sh</span></code>
-              </div>
+              <div class="path__footer">
+<div class="code-light">
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="inst-bin" data-copy-target="#inst-bin" aria-label="복사">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">복사</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="릴리스 아카이브 실행 명령"><code id="inst-bin"><span class="tok-cmd">cp</span> config.example.json config.json
+<span class="tok-cmd">./start.sh</span></code></pre>
+                </div>
               <div class="archive" aria-label="릴리스 아카이브">
                 <span class="chip">linux amd64</span>
                 <span class="chip">linux arm64</span>
@@ -407,19 +483,20 @@
                 <span class="chip">windows amd64</span>
                 <span class="chip">ghcr docker 이미지</span>
               </div>
+              </div>
             </article>
           </div>
 
-          <p class="hero__stack" style="margin-top:1.75rem">
+          <p class="hero__stack install__footnote">
             모든 아카이브에는 내장 웹 인터페이스, 슈퍼바이저, skills, 설정 예시,
             에이전트 어댑터가 함께 들어 있습니다.
-            <a href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0" rel="noopener">릴리스 v0.1.0과 SHA256SUMS 보기 →</a>
+            <a href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0" rel="noopener noreferrer">릴리스 v0.1.0과 SHA256SUMS 보기 →</a>
           </p>
         </div>
       </section>
 
       <!-- ============ REQUIREMENTS ============ -->
-      <section class="section" id="requirements" aria-labelledby="req-h">
+      <section class="section section--deferred" id="requirements" aria-labelledby="req-h" tabindex="-1">
         <div class="wrap">
           <div class="section__head">
             <h2 id="req-h">먼저 필요한 것</h2>
@@ -450,32 +527,32 @@
             <div class="req">
               <h3>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 20h8M12 18v2" /></svg>
-                허가된 테스트 대상
+                로컬 실험 대상
               </h3>
-              <p>이 소프트웨어는 허가된 침투 테스트 또는 버그 바운티 활동에만 사용해야 합니다. 승인된 범위와 해당 프로그램의 규칙을 준수하세요.</p>
+              <p>허가된 침투 테스트 또는 버그 바운티 활동에만 사용하고 승인된 범위와 프로그램 규칙을 준수하세요.</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ============ LIMITS & CREDITS ============ -->
-      <section class="section" id="limits" aria-labelledby="limits-h">
+      <section class="section section--deferred" id="limits" aria-labelledby="limits-h" tabindex="-1">
         <div class="wrap">
           <div class="section__head">
             <h2 id="limits-h">솔직한 한계</h2>
             <p>이 릴리스가 무엇이고 무엇이 아닌지 — 저장소에서 직접 확인할 수 있는 내용입니다.</p>
           </div>
 
-          <div class="limits-layout">
+          <div class="limits-wrap"><div class="limits-layout">
             <ul class="limit-list">
-              <li><strong>허가된 테스트 전용.</strong> ScopeWeaver는 승인된 범위와 해당 프로그램의 규칙 내에서 허가된 침투 테스트 또는 버그 바운티 활동에만 사용하세요.</li>
+              <li><strong>허가된 테스트 전용.</strong> 승인된 범위와 프로그램 규칙 내에서 허가된 침투 테스트 또는 버그 바운티 활동에만 사용하세요.</li>
               <li><strong>프로덕션·효과성 주장 없음.</strong> 프로덕션 모의해킹 준비 완료나 독립적으로 검증된 보안 결과를 주장하지 않습니다.</li>
               <li><strong>미검증 런타임.</strong> Docker 이미지 실행과 Windows 배치 실행은 검증하지 않았습니다. 패키징 픽스처는 실제 Windows 런타임 테스트를 주장하지 않습니다.</li>
               <li><strong>의존성 보강 필요.</strong> 개발 도구 의존성을 일부 업데이트했지만 모든 감사 지적 사항이 해결된 것은 아닙니다. 현재 감사 명령과 남은 한계는 검증 문서에서 확인하세요.</li>
-              <li><strong>어댑터 테스트는 로컬 픽스처를 사용합니다.</strong> 로컬 요청/응답 계약만 증명하며, 코딩 에이전트에서 모델 공급자까지의 실제 실행은 독립적으로 검증하지 않았습니다. <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/VERIFICATION.md" rel="noopener">검증 세부 내용</a>을 참고하세요.</li>
+              <li><strong>어댑터 테스트는 로컬 픽스처를 사용합니다.</strong> 로컬 요청/응답 계약만 증명하며, 코딩 에이전트에서 모델 공급자까지의 실제 실행은 독립적으로 검증하지 않았습니다. <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/VERIFICATION.md" rel="noopener noreferrer">검증 세부 내용</a>을 참고하세요.</li>
             </ul>
 
-            <div>
+            <div class="limits-asides">
               <div class="aside-card">
                 <span class="tagline-mark">소유자 워크플로 · 비식별</span>
                 <h3>관찰된 오케스트레이션</h3>
@@ -493,12 +570,10 @@
               <div class="aside-card">
                 <h3>출처 &amp; 크레딧</h3>
                 <p>
-                  ScopeWeaver는 상위 커밋 <code>160fe13</code> 기준
-                  <a href="https://github.com/Autumn-27/ARTEX" rel="noopener">ARTEX</a>의
-                  독립 파생물이며 AGPL-3.0 라이선스입니다. 에이전트 기능은
-                  <a href="https://github.com/Autumn-27/norma" rel="noopener">norma</a>
+                  ScopeWeaver는 AGPL-3.0 오픈소스 라이선스로 배포됩니다. 에이전트 기능은
+                  <a href="https://github.com/Autumn-27/norma" rel="noopener noreferrer">norma</a>
                   SDK를 사용하고, 자산 동기화는
-                  <a href="https://github.com/Autumn-27/ScopeSentry" rel="noopener">ScopeSentry</a>를
+                  <a href="https://github.com/Autumn-27/ScopeSentry" rel="noopener noreferrer">ScopeSentry</a>를
                   활용합니다.
                 </p>
                 <p class="credits">
@@ -510,11 +585,12 @@
               </div>
             </div>
           </div>
+</div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer section--deferred">
       <div class="wrap">
         <div class="footer-top">
           <a class="brand" href="./" aria-label="ScopeWeaver 홈">
@@ -522,17 +598,17 @@
             ScopeWeaver
           </a>
           <nav class="footer-links" aria-label="푸터">
-            <a href="https://github.com/cskwork/scopeweaver" rel="noopener">GitHub</a>
-            <a href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0" rel="noopener">릴리스 v0.1.0</a>
-            <a href="https://github.com/cskwork/scopeweaver/tree/main/docs" rel="noopener">문서</a>
-            <a href="https://github.com/cskwork/scopeweaver/blob/main/adapters/agent/README.md" rel="noopener">에이전트 어댑터</a>
-            <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/PROVENANCE.md" rel="noopener">출처</a>
-            <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/VERIFICATION.md" rel="noopener">검증</a>
+            <a href="https://github.com/cskwork/scopeweaver" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0" rel="noopener noreferrer">릴리스 v0.1.0</a>
+            <a href="https://github.com/cskwork/scopeweaver/tree/main/docs" rel="noopener noreferrer">문서</a>
+            <a href="https://github.com/cskwork/scopeweaver/blob/main/adapters/agent/README.md" rel="noopener noreferrer">에이전트 어댑터</a>
+            <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/PROVENANCE.md" rel="noopener noreferrer">출처</a>
+            <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/VERIFICATION.md" rel="noopener noreferrer">검증</a>
           </nav>
         </div>
         <div class="footer-bottom">
           <p>
-            ScopeWeaver는 ARTEX의 파생물이며 AGPL-3.0 라이선스를 따릅니다.
+            ScopeWeaver는 AGPL-3.0 오픈소스 라이선스를 따릅니다.
             네트워크로 호스팅한 수정본은 소스를 공개해야 합니다. 허가된 침투 테스트
             또는 버그 바운티 활동에만 사용하세요.
           </p>
@@ -540,6 +616,22 @@
         </div>
       </div>
     </footer>
+
+
+    <dialog id="shot-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+      <div class="lightbox__header">
+        <h1 id="lightbox-title" class="lightbox__title">대시보드</h1>
+        <form method="dialog">
+          <button type="submit" class="lightbox__close" autofocus>닫기</button>
+        </form>
+      </div>
+      <div class="lightbox__body">
+        <figure class="lightbox__figure">
+          <img id="lightbox-img" src="../assets/img/ko-dashboard-1440.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async" />
+          <figcaption class="demo" id="lightbox-caption">가상의 데모 데이터 — 실제 시스템을 스캔한 결과가 아닙니다.</figcaption>
+        </figure>
+      </div>
+    </dialog>
 
     <script src="../assets/js/app.js" defer></script>
   </body>

@@ -2,9 +2,9 @@ package server
 
 import (
 	"encoding/json"
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/chatstate"
-	"github.com/Autumn-27/artex/db"
+	"github.com/cskwork/scopeweaver/agent"
+	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/db"
 	"net/http/httptest"
 	"testing"
 )

@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/locale"
-	"github.com/Autumn-27/artex/report"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/locale"
+	"github.com/cskwork/scopeweaver/report"
 )
 
 // companyScopeInputs accepts both the new [{kind,value}] contract and the

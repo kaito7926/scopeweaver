@@ -12,11 +12,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/agent"
-	runtimeconfig "github.com/Autumn-27/artex/config"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/locale"
-	"github.com/Autumn-27/artex/ollama"
+	"github.com/cskwork/scopeweaver/agent"
+	runtimeconfig "github.com/cskwork/scopeweaver/config"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/locale"
+	"github.com/cskwork/scopeweaver/ollama"
 	"github.com/Autumn-27/norma/llm"
 )
 

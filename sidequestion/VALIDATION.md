@@ -1,6 +1,6 @@
 # `/btw` verification record
 
-[한국어](../docs/ko/sidequestion/VALIDATION.md)
+English · [한국어](../docs/ko/sidequestion/VALIDATION.md) · [简体中文](../docs/zh-Hans/sidequestion/VALIDATION.md) · [繁體中文](../docs/zh-Hant/sidequestion/VALIDATION.md) · [日本語](../docs/ja/sidequestion/VALIDATION.md) · [Español](../docs/es/sidequestion/VALIDATION.md)
 
 Historical upstream record. Date: 2026-09-10. Branch: `codex/btw-side-question`. Baseline: `8dae851b9b622f2ff2631f332fde9719d0b16fba`. These are not new ScopeWeaver results.
 
@@ -34,7 +34,7 @@ Model conversations, returned objects, engineering assertions and the Qwen revie
 | TypeScript and production build | Passed | `npx tsc --noEmit`, `npm run build` |
 | Biome for new frontend modules | Passed | `biome check`, three new modules |
 
-Reproduce automated checks with `ARTEX_PG_DSN` set to a separate disposable database, never production:
+Reproduce automated checks with `SCOPEWEAVER_PG_DSN` set to a separate disposable database, never production:
 
 ```sh
 go test -race ./agent ./db ./server ./sidequestion ./llmrec ./llmpool \

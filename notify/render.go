@@ -1,7 +1,7 @@
 package notify
 
 import (
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"strings"
 	"unicode/utf8"
 )

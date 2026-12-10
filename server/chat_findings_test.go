@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/intercept"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/cskwork/scopeweaver/agent"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/intercept"
+	"github.com/cskwork/scopeweaver/traffic"
 	"github.com/Autumn-27/norma/llm"
 	actool "github.com/Autumn-27/norma/tool"
 )

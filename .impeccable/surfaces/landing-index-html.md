@@ -13,7 +13,7 @@ Persuade. This brief is development-only context and is never shipped in
 `landing/`.
 
 Audience and job: developers and security researchers evaluating ScopeWeaver
-for authorized penetration testing or bug bounty hunting. They should see the real application, understand
+for authorized penetration testing and bug bounty hunting. They should see the real application, understand
 how a task moves across its actual screens, learn how a coding agent can drive
 it, trust the stated limits, and reach the v0.1.0 release or setup commands.
 

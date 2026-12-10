@@ -19,11 +19,11 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/internal/dbtest"
-	"github.com/Autumn-27/artex/locale"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/cskwork/scopeweaver/agent"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/internal/dbtest"
+	"github.com/cskwork/scopeweaver/locale"
+	"github.com/cskwork/scopeweaver/traffic"
 	actool "github.com/Autumn-27/norma/tool"
 )
 

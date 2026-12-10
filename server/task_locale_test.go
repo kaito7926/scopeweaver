@@ -3,9 +3,9 @@ package server
 import (
 	"context"
 	"encoding/json"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/internal/dbtest"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/internal/dbtest"
+	"github.com/cskwork/scopeweaver/locale"
 	"strconv"
 	"strings"
 	"testing"

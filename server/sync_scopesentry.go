@@ -3,14 +3,14 @@ package server
 import (
 	"context"
 	"encoding/json"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/mcphttp"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/mcphttp"
 )
 
 // Asset synchronization from ScopeSentry.

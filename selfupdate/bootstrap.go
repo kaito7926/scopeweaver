@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"io"
 	"log"
 	"os"
@@ -20,7 +20,10 @@ import (
 // Even without it, the subprocess executable is scopeweaver.new, so its derived
 // paths have a .new prefix and cannot touch the real update files. Relying on
 // that coincidence is fragile; an explicit bypass is clearer and avoids disk I/O.
-const smokeEnv = "ARTEX_SELFUPDATE_SMOKE"
+const (
+	smokeEnv       = "SCOPEWEAVER_SELFUPDATE_SMOKE"
+	legacySmokeEnv = "ARTEX_SELFUPDATE_SMOKE"
+)
 
 // Action is Bootstrap's instruction to main.
 type Action int
@@ -49,7 +52,7 @@ type State struct {
 // 2. Only a marker remains: increment the post-replacement attempt count; roll back after repeated failures.
 // 3. Neither exists: start normally.
 func Bootstrap() (Action, State) {
-	if os.Getenv(smokeEnv) != "" {
+	if os.Getenv(smokeEnv) != "" || os.Getenv(legacySmokeEnv) != "" {
 		return Continue, State{}
 	}
 	p, err := ResolvePaths()

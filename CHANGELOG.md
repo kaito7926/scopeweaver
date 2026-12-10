@@ -4,6 +4,52 @@ This is the translated upstream ARTEX history from baseline `160fe13`, preservin
 
 ## [Unreleased]
 
+### Paused tasks stay paused when the server is rebuilt (#94)
+
+#### Fixed
+- When a server was rebuilt on a task manager that already held its tasks, restoring task runtimes did not reapply a saved pause to those tasks before starting their loops. Paused tasks then ran a planner round immediately and again on every 600-second heartbeat. Every listed task that is paused is now paused before its loop starts. A normal restart builds a fresh manager and already restored the pause, so it behaves as before. See [#95](https://github.com/cskwork/scopeweaver/pull/95).
+
+### Zod advisory fully remediated in the OpenCode SDK bridge (#67)
+
+#### Security
+- The OpenCode SDK bridge now overrides `zod` to 4.6.7 for its whole dependency tree, so `bun audit` no longer reports GHSA-mrhx-c7xc-m3w5. This covers the `legacy` runtime's `@opencode-ai/plugin` 1.19.4 (which pinned 4.1.8) and `gitlab-ai-provider` 6.24.0 (which declares `zod ^3.25.76`). `gitlab-ai-provider` uses only `z.object`, `z.string`, `z.number`, `z.record` and `z.infer`, which zod 4.6.7 supports, including the v3-style one-argument `z.record`. Its declared zod 3 contract is overridden: with zod 4.6.7 it loads, validates its OAuth token schema and builds a model, but no GitLab Duo request has been tested.
+
+### OpenCode SDK bridge runtime 2.3.0 (#67)
+
+#### Security
+- The native OpenCode bridge runtime moves from CLI/client/SDK 2.1.4 to 2.3.0 (`effect` 4.1.0). Its `@opencode/core` now resolves the patched `zod` 4.6.7, so the default runtime's validation path is no longer affected by GHSA-mrhx-c7xc-m3w5. Issue #67 stays open: the legacy runtime's `@opencode-ai/plugin` 1.19.4 pins `zod` 4.1.8, and `gitlab-ai-provider` 6.24.0 still requires `zod ^3.25.76`, so `bun audit` still reports the advisory.
+
+#### Changed
+- The bridge and the server accept only native runtime 2.3.0 (legacy 1.19.4 is unchanged); a bridge still running 2.1.4 is reported as an unsupported runtime. Restart the bridge after updating.
+- Runtime 2.3.0 reports the bridge's own interruption of a captured host tool as an `unknown` failure carrying `CAPTURE_INTERRUPTED` instead of `aborted`; the bridge accepts both, and only after it interrupted the session itself.
+
+### Windows PostgreSQL setup (#79)
+
+#### Fixed
+- `config.example.json` now uses the standard PostgreSQL port `5432` instead of `5433`. This affects only newly copied examples; existing `config.json` files, explicit custom ports and DSN overrides are unchanged, and nothing falls back to another port automatically.
+- The prebuilt-binary install guide now states that the ZIP does not include PostgreSQL and adds Windows PowerShell steps to install or start it separately, verify the actual port and login, configure the password and a copied Unix `skill_dir`, and recognise the `start.bat` retry loop. Changing the port alone does not start a database.
+
+### Delete finished worker output (#62)
+
+#### Fixed
+- Failed rerun admission restores intent state and blocked reason only while the reopened row is still open, preserving concurrent deletion or worker claims and reporting an unapplied rollback.
+- Hard deletion refuses a cascade containing a running intent (HTTP 409 naming the worker). Graph row locks preserve support committed during deletion and fence later digest inserts; failed digest inserts roll back atomically.
+- Intent deletion now returns HTTP 409 if the worker state changes before deletion locks the row, and late side-conversation snapshots cannot recreate a soft-deleted worker's session.
+- A soft-deleted worker's retained output stays marked withdrawn, with the user's reason, across planner rounds, read tools and cold digests, instead of only in the round the deletion fired. Output a cold digest already folded in survives a hard deletion unmarked, because its producing intent and lineage are gone.
+- Users can soft-delete or hard-delete intents in `done`, `blocked`, `exhausted`, or `stopped` state with a required reason. Soft deletion retains output and lineage; hard deletion removes exclusively supported output while preserving goals, origin facts, shared nodes, and digest-covered output. The planner is told that the worker output is withdrawn and must not be used in further planning.
+
+### Test scope and asset rules (#50)
+
+#### Fixed
+
+- `fuzzy_domain` now matches whole domain labels. Blocks match labels anywhere (`.gov` matches `x.gov` and `x.gov.uk`, not `a.government.com`); allows are right-anchored to the domain or its subdomains (`juice-shop.internal` allows `a.juice-shop.internal`, not `juice-shop.internal2` or `juice-shop.internal.attacker.com`). Existing rules may reject asset inserts that previously passed.
+- Agent `add_task_scope` and worker automatic scope additions now pass the current asset gate and fail closed on rule-read errors (reject the write or skip the addition). Manual UI scope edits and existing scope rows are unchanged; no backfill or deletion.
+
+#### Changed
+
+- Clarified scope wording in prompts, UI and documentation: company/task scope is prompt guidance plus an asset-recording and coverage filter, not a network boundary. Asset rules gate recording, not network calls; task rules apply only inside a task, while chat uses global block rules only. Blocking out-of-scope tool calls requires matching Interception deny rules (none configured by default except built-in destructive-command rules); a real network boundary needs egress control outside ScopeWeaver.
+- Clarified the scope wording in the upstream `task_scope` entry below: scope declares the intended engagement targets and guides agent behavior and asset-query filtering, without enforcing a tool-call or network boundary. Coverage uses it as a metric denominator.
+
 ### Interception
 
 #### Added
@@ -287,7 +333,7 @@ This is the translated upstream ARTEX history from baseline `160fe13`, preservin
 - Relaxed global-overview wording to encourage exploratory breadth and prompt cross-intent clues instead of premature convergence.
 - Simplified Worker boundaries: an initial obstacle does not establish exhaustion; complete reasonable methods within the intent before concluding.
 - Removed per-asset `related` from `insert_assets`. It only controlled task-scope inclusion and was never stored, so re-registration erased its effect and the UI could not show exclusions. It required an extra model judgment that could not be retained.
-- `task_scope` no longer depends on the asset-coverage toggle. `insert_assets` always adds automatic scope (`source='auto'`), and `add_task_scope` remains available to planner, task MainAgent and objective decomposition. Scope defines authorization and asset-query filtering; coverage only decides whether to use it as a metric denominator. Previously disabling coverage stopped both auto/agent writes, leaving only manual UI rows. `list_untested_assets` still hides with coverage because it is purely a coverage view.
+- `task_scope` no longer depends on the asset-coverage toggle. `insert_assets` always adds automatic scope (`source='auto'`), and `add_task_scope` remains available to planner, task MainAgent and objective decomposition. Scope declares the intended engagement targets and guides agent behavior and asset-query filtering; coverage only decides whether to use it as a metric denominator. Scope does not technically restrict tool network access. Blocking out-of-scope tool calls requires matching Interception deny rules; network isolation requires external egress controls. Previously disabling coverage stopped both auto/agent writes, leaving only manual UI rows. `list_untested_assets` still hides with coverage because it is purely a coverage view.
 
 #### Fixed
 

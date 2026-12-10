@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Autumn-27/artex/chatstate"
+	"github.com/cskwork/scopeweaver/chatstate"
 )
 
 func TestCopyChatAttachmentsRetainsDocument(t *testing.T) {

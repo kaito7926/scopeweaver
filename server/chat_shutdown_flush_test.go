@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/chatstate"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/internal/dbtest"
-	"github.com/Autumn-27/artex/locale"
-	"github.com/Autumn-27/artex/sidequestion"
+	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/internal/dbtest"
+	"github.com/cskwork/scopeweaver/locale"
+	"github.com/cskwork/scopeweaver/sidequestion"
 	"github.com/Autumn-27/norma/llm"
 )
 
@@ -151,7 +151,7 @@ func TestChatShutdownAdmissionTranslationsAndClosingBarrier(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		for _, lang := range []locale.Lang{locale.En, locale.Ko, locale.ZhHans} {
+		for _, lang := range locale.Languages() {
 			for _, kind := range []string{"chat", "side"} {
 				w := httptest.NewRecorder()
 				handler := withLocale(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

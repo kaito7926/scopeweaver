@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 )
 
 func TestChatPromptPreservesRoleOnMissingOrInvalidTemplate(t *testing.T) {

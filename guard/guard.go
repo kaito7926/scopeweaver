@@ -10,12 +10,12 @@ package guard
 import (
 	"context"
 	"encoding/json"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"regexp"
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/intercept"
+	"github.com/cskwork/scopeweaver/intercept"
 	"github.com/Autumn-27/norma/hook"
 )
 
@@ -125,7 +125,7 @@ func (g *Guard) applyIntercept(ctx context.Context, ev hook.Event) hook.Result {
 	return hook.Result{}
 }
 
-// systemBlockMessage frames an intercept block as an ARTEX platform-governance
+// systemBlockMessage frames an intercept block as a ScopeWeaver platform-governance
 // decision so the agent does not mistake it for a target-side defense.
 //
 // The bare reasons ("tool execution prohibited" / "user denied") read exactly like a WAF/403 on

@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/Autumn-27/artex/internal/dbtest"
+	"github.com/cskwork/scopeweaver/internal/dbtest"
 )
 
 // TestMain routes the server test suite through dbtest.Main, which refuses to

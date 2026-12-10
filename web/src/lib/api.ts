@@ -114,7 +114,7 @@ import type {
 
 function getToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("artex_token");
+  return localStorage.getItem("scopeweaver_token") ?? localStorage.getItem("artex_token");
 }
 
 export class HTTPError extends Error { constructor(message:string,readonly status:number){super(message);this.name="HTTPError";} }
@@ -132,7 +132,9 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
   });
   if (r.status === 401) {
     if (typeof window !== "undefined") {
+      localStorage.removeItem("scopeweaver_token");
       localStorage.removeItem("artex_token");
+      document.cookie = "scopeweaver_token=; path=/; max-age=0";
       document.cookie = "artex_token=; path=/; max-age=0";
       window.location.href = "/login";
     }
@@ -964,12 +966,17 @@ export const api = {
     profile_id?: number,
     streaming = true, // Test the profile's actual transport mode so nonstreaming failures are caught before conversations.
     session_header_key = "", // Nonempty sends this custom header on test requests with a one-time session ID.
-    // Native Ollama uses these for num_ctx, residency and num_predict; other formats ignore them.
-    native: { context_window_k?: number; keep_alive?: string; max_tokens?: number; llm_max_concurrent?: number } = {},
+    options: {
+      context_window_k?: number;
+      keep_alive?: string;
+      max_tokens?: number;
+      max_tokens_field?: string;
+      llm_max_concurrent?: number;
+    } = {},
   ) =>
     // reply contains truncated actual model output; an entirely empty response fails the backend test.
     post<LLMTestResult>("/llm/test", {
-      ...native,
+      ...options,
       provider,
       model,
       base_url,

@@ -1,6 +1,6 @@
 # Long side conversations and context budgets
 
-[한국어](../docs/ko/sidequestion/CONTEXT_BUDGET.md)
+English · [한국어](../docs/ko/sidequestion/CONTEXT_BUDGET.md) · [简体中文](../docs/zh-Hans/sidequestion/CONTEXT_BUDGET.md) · [繁體中文](../docs/zh-Hant/sidequestion/CONTEXT_BUDGET.md) · [日本語](../docs/ja/sidequestion/CONTEXT_BUDGET.md) · [Español](../docs/es/sidequestion/CONTEXT_BUDGET.md)
 
 Historical upstream fix, 2026-09-11. The original implementation treated request JSON characters as tokens and inherited the main task's 32K output reservation. It therefore rejected valid side questions too early when HTML, JavaScript and tool results occupied much of the context.
 
@@ -17,7 +17,7 @@ ARTEX borrowed separate output budgets, recent content plus rolling summaries, a
 ## Request budget and execution
 
 - Messages use norma's content-block UTF-8 byte estimate with a 4/3 margin, plus system instructions, tool schemas and message-wrapper overhead. This is an estimate, not an exact model token count.
-- Side output defaults to at most 8192 tokens and never exceeds the main configuration's output cap. `ARTEX_BTW_MAX_OUTPUT_TOKENS` accepts a server-side cap from 256 to 32768. It does not change the default model or main-task parameters.
+- Side output defaults to at most 8192 tokens and never exceeds the main configuration's output cap. `SCOPEWEAVER_BTW_MAX_OUTPUT_TOKENS` accepts a server-side cap from 256 to 32768. It does not change the default model or main-task parameters.
 - Input budget is context window minus output cap and safety margin. Unknown windows use the platform default of 200K. Safety margin is 5% of the window, bounded to 128–8192 tokens.
 - Successful exchanges load in increasing ordinal batches of at most 20. At most 20 original exchanges are retained, using no more than one quarter of input budget or 16K tokens.
 - Excess exchanges update a rolling summary with historical provenance and context time. Old assistant answers are not new tool evidence; conflicts prefer the latest main snapshot.
@@ -52,7 +52,7 @@ Verification commands (isolated test databases only):
 
 ```sh
 go test -race ./sidequestion ./db ./server -run 'TestSide|TestCheckpoint|TestSnapshot|TestBuildRequest|TestService|TestMainSide|TestTaskArchive' -count=1
-go build ./cmd/artex
+go build ./cmd/scopeweaver
 npx tsc --noEmit
 npm run build -- --webpack
 ```

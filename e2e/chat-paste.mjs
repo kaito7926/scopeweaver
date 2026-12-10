@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { chromium, request } from "playwright";
-import { en, ko } from "../web/src/i18n/messages/interface.ts";
-import { interface as zh } from "../web/src/i18n/messages/zh-Hans.ts";
 
-const labels = { en, ko, "zh-Hans": zh };
+import { LOCALES, namespaceMessages } from "./locale-resources.mjs";
+const labels = namespaceMessages("interface");
 
 async function pasteFiles(input, names, text = "") {
   await input.evaluate((element, { names, text }) => {
@@ -22,7 +21,7 @@ async function pasteText(page, input, text) {
   });
   await page.evaluate((value) => navigator.clipboard.writeText(value), text);
   await input.focus();
-  await input.press("Control+V");
+  await input.press("ControlOrMeta+V");
   await page.waitForFunction(() => typeof window.chatPasteReceived === "string");
   return page.evaluate(() => window.chatPasteReceived);
 }
@@ -34,7 +33,7 @@ export async function runChatPasteChecks({ base, token, step, check, openPage, m
   const task = await createdTask.json();
   check((await api.post(`/api/tasks/${task.id}/control`, { data: { action: "pause" } })).ok(), "clipboard fixture must stay paused");
   try {
-  for (const locale of ["en", "ko", "zh-Hans"]) {
+  for (const locale of LOCALES) {
     for (const width of [1440, 390]) {
       for (const surface of ["standalone", "task"]) {
         if (process.env.PASTE_CASE && `${locale}/${width}/${surface}` !== process.env.PASTE_CASE) continue;
@@ -72,7 +71,7 @@ export async function runChatPasteChecks({ base, token, step, check, openPage, m
           await input.fill("");
           await pasteText(p, input, "x".repeat(3000));
           check((await input.inputValue()).length === 3000, "short paste left native text path");
-          await input.press("Control+Z");
+          await input.press("ControlOrMeta+Z");
           check(await input.inputValue() === "", "native paste undo failed");
           const long = "  한글\n中文\n" + "z".repeat(3001);
           const uploadResponse = p.waitForResponse((response) => response.request().method() === "POST" && new URL(response.url()).pathname === "/api/chat/upload");
@@ -107,7 +106,7 @@ export async function runChatPasteChecks({ base, token, step, check, openPage, m
           check(await p.getByRole("button", { name: labels[locale].chatUploadRetry, exact: true }).count() === 0, "retry did not finish");
           check(await input.inputValue() === `later edits${normalized}`, "failed upload changed draft");
           for (const mode of ["enter", "ctrl-enter"]) {
-            await p.evaluate((value) => { localStorage.setItem("artex_chat_send_mode", value); window.dispatchEvent(new Event("storage")); }, mode);
+            await p.evaluate((value) => { localStorage.setItem("scopeweaver_chat_send_mode", value); window.dispatchEvent(new Event("storage")); }, mode);
             await input.fill("@");
           await input.press("End");
           await input.press("ArrowLeft");
@@ -165,7 +164,7 @@ export async function runChatPasteChecks({ base, token, step, check, openPage, m
 
 if (process.argv[1]?.endsWith("chat-paste.mjs")) {
   const base = process.env.SCOPEWEAVER_URL ?? "http://127.0.0.1:18787";
-  const dsn = new URL((process.env.ARTEX_PG_DSN ?? "").replace("@/", "@localhost/"));
+  const dsn = new URL((process.env.SCOPEWEAVER_PG_DSN ?? process.env.ARTEX_PG_DSN ?? "").replace("@/", "@localhost/"));
   assert.ok(dsn.pathname.slice(1).startsWith("scopeweaver_test_"), "requires disposable database");
   const api = await request.newContext({ baseURL: base });
   await api.post("/api/auth/init", { data: { password: "chat-test-pass-1234" } });
@@ -177,7 +176,7 @@ if (process.argv[1]?.endsWith("chat-paste.mjs")) {
   try {
     await runChatPasteChecks({ base, token, mutation: process.env.PASTE_MUTATION === "1", check: assert.ok,
       step: async (name, fn) => { try { await fn(); console.log(`PASS ${name}`); } catch (error) { failures++; console.error(`FAIL ${name}: ${error.stack}`); if (process.env.PASTE_MUTATION === "1") throw error; } },
-      openPage: async (locale, jwt) => { const context = await browser.newContext(); await context.addInitScript(([l, t]) => { localStorage.setItem("scopeweaver.locale", l); localStorage.setItem("artex_token", t); }, [locale, jwt]); return context.newPage(); },
+      openPage: async (locale, jwt) => { const context = await browser.newContext(); await context.addInitScript(([l, t]) => { localStorage.setItem("scopeweaver.locale", l); localStorage.setItem("scopeweaver_token", t); }, [locale, jwt]); return context.newPage(); },
     });
   } finally { await browser.close(); await api.dispose(); }
   if (failures) process.exitCode = 1;

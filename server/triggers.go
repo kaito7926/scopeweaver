@@ -3,8 +3,8 @@ package server
 import (
 	"net/http"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/locale"
 )
 
 // ---------- P3 agent triggers (custom agents only) ----------

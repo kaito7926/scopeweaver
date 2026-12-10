@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/internal/dbtest"
+	"github.com/cskwork/scopeweaver/internal/dbtest"
 	"github.com/jackc/pgx/v5"
 )
 
@@ -22,19 +22,23 @@ func TestAgentAdapterE2E(t *testing.T) {
 		t.Skip("opt in with SCOPEWEAVER_ADAPTER_E2E=1 and a disposable scopeweaver_adapter_* database")
 	}
 	// Fail closed: never initialize/migrate the caller's normal application database.
-	dbtest.DSN(t) // skip unless ARTEX_TEST_DSN points at a throwaway DB
-	config, err := pgx.ParseConfig(os.Getenv("ARTEX_PG_DSN"))
+	dsn := dbtest.DSN(t) // skip unless SCOPEWEAVER_TEST_DSN / ARTEX_TEST_DSN points at a throwaway DB
+	config, err := pgx.ParseConfig(dsn)
 	if err != nil || !strings.HasPrefix(config.Database, "scopeweaver_adapter_") {
-		t.Fatal("ARTEX_PG_DSN must explicitly select a disposable scopeweaver_adapter_* database")
+		t.Fatal("SCOPEWEAVER_TEST_DSN must explicitly select a disposable scopeweaver_adapter_* database")
 	}
-	for _, key := range []string{"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "ARTEX_LLM_PROVIDER"} {
+	for _, key := range []string{"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "SCOPEWEAVER_LLM_PROVIDER", "ARTEX_LLM_PROVIDER"} {
 		t.Setenv(key, "")
 	}
 	m, err := NewManager(t.TempDir(), "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer m.Close()
+	defer func() {
+		if err := m.Close(); err != nil {
+			t.Errorf("close fixture manager: %v", err)
+		}
+	}()
 	var database string
 	if err := m.pg.QueryRow("SELECT current_database()").Scan(&database); err != nil || !strings.HasPrefix(database, "scopeweaver_adapter_") {
 		t.Fatalf("expected isolated database, got %q: %v", database, err)
@@ -52,9 +56,17 @@ func TestAgentAdapterE2E(t *testing.T) {
 		t.Fatal(err)
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
 	dir := t.TempDir()
 	s := New(ctx, m, dir, dir, dir)
+	defer func() {
+		cancel()
+		// Task cancellation can still write; join it before closing the pool.
+		drainCtx, stop := context.WithTimeout(context.Background(), 5*time.Second)
+		defer stop()
+		if err := s.DrainChats(drainCtx); err != nil {
+			t.Errorf("drain fixture server: %v", err)
+		}
+	}()
 	httpServer := httptest.NewServer(s.Handler())
 	defer httpServer.Close()
 	const password = "scopeweaver-adapter-disposable-test"

@@ -1,6 +1,6 @@
 # 여러 트래픽 기록을 취약점 증거로 연결하기
 
-[English](../traffic-evidence.md)
+[English](../traffic-evidence.md) · 한국어 · [简体中文](../zh-Hans/traffic-evidence.md) · [繁體中文](../zh-Hant/traffic-evidence.md) · [日本語](../ja/traffic-evidence.md) · [Español](../es/traffic-evidence.md)
 
 취약점 상세 화면의 연결된 트래픽에서는 여러 페이지의 기록 선택, 용도와 설명 지정, 순서 변경, 연결 해제를 지원합니다. 트래픽 화면에서도 여러 기록을 선택해 기존 취약점 하나에 연결할 수 있습니다. 다른 작업에서 상속한 증거는 읽기 전용이며, 원본 작업에서 수정해야 합니다.
 
@@ -86,10 +86,10 @@ Markdown은 상대 경로로 메시지를 참조합니다. 다운로드 전 첨�
 
 ## 검증과 경계
 
-각 테스트 패키지에 새 독립 PostgreSQL 데이터베이스를 만들고 `ARTEX_PG_DSN`으로 지정하세요. 남은 작업/모델 테스트 데이터가 백그라운드 실행을 일으키는 일을 방지합니다. 관련 패키지 전체를 실행하고 설정 누락으로 건너뛴 테스트가 없는지 확인합니다.
+각 테스트 패키지에 새 독립 PostgreSQL 데이터베이스를 만들고 `SCOPEWEAVER_PG_DSN`으로 지정하세요. 남은 작업/모델 테스트 데이터가 백그라운드 실행을 일으키는 일을 방지합니다. 관련 패키지 전체를 실행하고 설정 누락으로 건너뛴 테스트가 없는지 확인합니다.
 
 ```sh
-# 각 패키지 실행 전에 해당 독립 테스트 DB의 ARTEX_PG_DSN을 설정합니다.
+# 각 패키지 실행 전에 해당 독립 테스트 DB의 SCOPEWEAVER_PG_DSN을 설정합니다.
 # 명시한 연결 설정에 문제가 있으면 테스트가 실패해야 합니다.
 go test ./<package> -count=1
 go test -race -p 1 ./evidence ./db ./agent ./server -run 'TestEvidence|TestFindingTraffic|TestFindingEvidence|TestReportFindingAtomicContract|TestTaskArchive'

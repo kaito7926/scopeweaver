@@ -7,7 +7,7 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"errors"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"io"
 	"io/fs"
 	"log"
@@ -16,8 +16,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/traffic"
 )
 
 type Store struct {

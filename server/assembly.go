@@ -3,15 +3,15 @@ package server
 import (
 	"context"
 	"encoding/json"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"io"
 	"log"
 	"path/filepath"
 	"strings"
 
-	"github.com/Autumn-27/artex/agent"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/traffic"
+	"github.com/cskwork/scopeweaver/agent"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/traffic"
 	"github.com/Autumn-27/norma/skill"
 	actool "github.com/Autumn-27/norma/tool"
 )
@@ -257,6 +257,9 @@ func wireTools(pg *db.DB, domainReg map[string]actool.CoreTool, metadata ...map[
 			if len(row.Schema) > 0 {
 				_ = json.Unmarshal(row.Schema, &schema)
 			}
+			// Exact prior-stock schemas (e.g. the bare add_intent intents.items) resolve
+			// to the corrected current stock schema; customized rows pass through untouched.
+			schema = agent.ResolveLegacyStockSchema(t.Name(), schema, t.InputSchema())
 			prepared := agent.DecorateTool(t, row.Description, schema)
 			if row.System {
 				prepared = translatedToolMetadata(prepared, localized[row.Key], locale.FromContext(ctx))

@@ -13,7 +13,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"io"
 	"io/fs"
 	"log"
@@ -31,7 +31,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/cskwork/scopeweaver/db"
 	"github.com/Autumn-27/norma/permission"
 	actool "github.com/Autumn-27/norma/tool"
 	mproxy "github.com/lqqyt2423/go-mitmproxy/proxy"
@@ -168,9 +168,10 @@ type Traffic struct {
 	pass sync.Map // hostname(string) -> struct{}
 	// upstream is the global egress proxy every captured request is forwarded
 	// through (nil = dial targets directly). Both the intercepted and the
-	// transparent-passthrough paths honor it (go-mitmproxy's getUpstreamConn),
-	// so no host escapes it. Hot-swappable at runtime via SetUpstreamProxy.
+	// transparent-passthrough paths honor it, so no host escapes it.
+	// Hot-swappable at runtime via SetUpstreamProxy.
 	upstream atomic.Pointer[url.URL]
+	bridge   *upstreamBridge
 }
 
 // Open initializes the traffic tree, blob store and SQLite index under dir.
@@ -211,6 +212,12 @@ func Open(dir, addr string) (*Traffic, error) {
 		db.Close()
 		return nil, err
 	}
+	bridge, err := newUpstreamBridge(func() *url.URL { return t.upstream.Load() })
+	if err != nil {
+		db.Close()
+		return nil, err
+	}
+	t.bridge = bridge
 	// Upstream selection. By default (no global egress proxy set) targets are
 	// dialed DIRECTLY: go-mitmproxy's own default upstream uses
 	// http.ProxyFromEnvironment, so an HTTP_PROXY/HTTPS_PROXY in the environment
@@ -219,7 +226,20 @@ func Open(dir, addr string) (*Traffic, error) {
 	// a direct dial. When a global egress proxy IS configured (SetUpstreamProxy),
 	// every captured request — intercepted AND transparently tunneled — is
 	// forwarded through it instead, so no host leaks the real source IP.
-	p.SetUpstreamProxy(func(*http.Request) (*url.URL, error) { return t.upstream.Load(), nil })
+	// CONNECT tunnels route through the internal loopback bridge to avoid
+	// go-mitmproxy v1.9.2's GetProxyConn bugs (no-auth SOCKS5 0x02 offer &
+	// nil-deref panic, missing socks5h, percent-encoded Basic auth). Plain HTTP
+	// uses go-mitmproxy's separate stdlib http.Client (see sink.Requestheaders).
+	p.SetUpstreamProxy(func(req *http.Request) (*url.URL, error) {
+		u := t.upstream.Load()
+		if u == nil {
+			return nil, nil
+		}
+		if req != nil && req.Method == http.MethodConnect && t.bridge != nil {
+			return t.bridge.url(), nil
+		}
+		return u, nil
+	})
 	// Fail-open: MITM every host by default, EXCEPT ones a prior request proved we
 	// can't intercept without breaking (see maybePassthrough). Those are tunneled
 	// transparently so the request still reaches the target instead of being killed.
@@ -338,11 +358,11 @@ func ValidateProxyURL(raw string) (*url.URL, error) {
 		return nil, locale.Errorf("Parse proxy address %q: %w", raw, err)
 	}
 	switch u.Scheme {
-	case "http", "https", "socks5":
+	case "http", "https", "socks5", "socks5h":
 	case "":
-		return nil, locale.Errorf("Proxy %q has no scheme; use http://, https://, or socks5://", raw)
+		return nil, locale.Errorf("Proxy %q has no scheme; use http://, https://, socks5://, or socks5h://", raw)
 	default:
-		return nil, locale.Errorf("Unsupported proxy scheme %q; use http, https, or socks5", u.Scheme)
+		return nil, locale.Errorf("Unsupported proxy scheme %q; use http, https, socks5, or socks5h", u.Scheme)
 	}
 	if u.Host == "" {
 		return nil, locale.Errorf("Proxy %q has no hostname", raw)
@@ -368,6 +388,12 @@ func (t *Traffic) Close() error {
 	if t.closed != nil {
 		t.closeOnce.Do(func() { close(t.closed) })
 	}
+	if t.bridge != nil {
+		_ = t.bridge.Close()
+	}
+	if t.proxy != nil {
+		_ = t.proxy.Close()
+	}
 	t.reaping.Wait()
 	return t.db.Close()
 }
@@ -388,6 +414,16 @@ func (t *Traffic) DB() *sql.DB { return t.db }
 type sink struct {
 	mproxy.BaseAddon
 	t *Traffic
+}
+
+// Requestheaders forces plain HTTP requests through go-mitmproxy's stdlib
+// http.Client when an upstream proxy is active so Go's http.Transport sends
+// standard HTTP proxy requests instead of tunneling via CONNECT on port 80
+// (which Squid/tinyproxy and many corporate routing proxies reject with 403).
+func (s *sink) Requestheaders(f *mproxy.Flow) {
+	if s.t.upstream.Load() != nil && f != nil && f.Request != nil && f.Request.URL != nil && f.Request.URL.Scheme == "http" {
+		f.UseSeparateClient = true
+	}
 }
 
 func (s *sink) Response(f *mproxy.Flow) {

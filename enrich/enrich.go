@@ -8,7 +8,7 @@ package enrich
 
 import (
 	"crypto/tls"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/locale"
 	"html"
 	"io"
 	"log"
@@ -20,7 +20,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/cskwork/scopeweaver/db"
 
 	"github.com/miekg/dns"
 	"github.com/projectdiscovery/dnsx/libs/dnsx"
@@ -49,6 +49,7 @@ type Engine struct {
 	cool   sync.Map // dedup/cooldown: "kind:id" -> time.Time (last run)
 	once   sync.Once
 	closed chan struct{}
+	wg     sync.WaitGroup
 }
 
 const (
@@ -83,7 +84,7 @@ func New(as *db.AssetStore, proxy func() string, workers int) *Engine {
 		closed: make(chan struct{}),
 	}
 	for i := 0; i < workers; i++ {
-		go e.worker()
+		e.wg.Go(e.worker)
 	}
 	return e
 }
@@ -141,6 +142,7 @@ func (e *Engine) Close() {
 		return
 	}
 	e.once.Do(func() { close(e.closed) })
+	e.wg.Wait()
 }
 
 func (e *Engine) worker() {
@@ -149,6 +151,11 @@ func (e *Engine) worker() {
 		case <-e.closed:
 			return
 		case j := <-e.jobs:
+			select {
+			case <-e.closed:
+				return
+			default:
+			}
 			if e.onCooldown(j) {
 				continue
 			}
@@ -231,7 +238,7 @@ func (e *Engine) doHTTP(id int64, rawURL string) {
 	if err != nil {
 		return
 	}
-	req.Header.Set("User-Agent", "artex-enrich/1.0")
+	req.Header.Set("User-Agent", "scopeweaver-enrich/1.0")
 	resp, err := e.client.Do(req)
 	if err != nil {
 		return

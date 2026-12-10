@@ -2,8 +2,8 @@ package db
 
 import (
 	"errors"
-	"github.com/Autumn-27/artex/chatstate"
-	"github.com/Autumn-27/artex/sidequestion"
+	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/sidequestion"
 	"github.com/Autumn-27/norma/transcript"
 	"testing"
 	"time"

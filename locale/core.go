@@ -1,10 +1,10 @@
 package locale
 
 func init() {
-	Register("environment variable ARTEX_PG_DSN", "environment variable ARTEX_PG_DSN", "환경 변수 ARTEX_PG_DSN")
+	Register("environment variable %s", "environment variable %s", "환경 변수 %s")
 	Register("configuration file ", "configuration file ", "설정 파일 ")
 	Register(" (database fields)", " (database fields)", " (database 필드)")
-	Register("Database configuration not found: ARTEX_PG_DSN is unset and %s has no database configuration (dsn or host/user/dbname). Create the configuration file or set the environment variable and retry", "Database configuration not found: ARTEX_PG_DSN is unset and %s has no database configuration (dsn or host/user/dbname). Create the configuration file or set the environment variable and retry", "데이터베이스 설정 없음: ARTEX_PG_DSN이 설정되지 않았고 %s에 database 설정(dsn 또는 host/user/dbname)이 없습니다. 설정 파일을 만들거나 환경 변수를 설정한 후 다시 시도하세요")
+	Register("Database configuration not found: SCOPEWEAVER_PG_DSN is unset and %s has no database configuration (dsn or host/user/dbname). Create the configuration file or set the environment variable and retry", "Database configuration not found: SCOPEWEAVER_PG_DSN is unset and %s has no database configuration (dsn or host/user/dbname). Create the configuration file or set the environment variable and retry", "데이터베이스 설정 없음: SCOPEWEAVER_PG_DSN이 설정되지 않았고 %s에 database 설정(dsn 또는 host/user/dbname)이 없습니다. 설정 파일을 만들거나 환경 변수를 설정한 후 다시 시도하세요")
 	Register("Evidence body verification failed: %s", "Evidence body verification failed: %s", "증거 본문 검증 실패: %s")
 	Register("Incomplete body: expected %d bytes, read %d bytes", "Incomplete body: expected %d bytes, read %d bytes", "불완전한 본문: 예상 %d바이트, 읽은 값 %d바이트")
 	Register("Raw traffic body hash mismatch", "Raw traffic body hash mismatch", "원본 트래픽 본문 해시 불일치")
@@ -13,7 +13,7 @@ func init() {
 	Register("  Autonomous AI penetration-testing system", "  Autonomous AI penetration-testing system", "  자율 AI 침투 테스트 시스템")
 	Register("  Version %s  ·  %s/%s  ·  %s  ·  Listening on %s\n\n", "  Version %s  ·  %s/%s  ·  %s  ·  Listening on %s\n\n", "  버전 %s  ·  %s/%s  ·  %s  ·  수신 주소 %s\n\n")
 	Register("[config] Configuration file: %s", "[config] Configuration file: %s", "[config] 설정 파일: %s")
-	Register("[config] Configuration file: %s (not found; using ARTEX_PG_DSN only)", "[config] Configuration file: %s (not found; using ARTEX_PG_DSN only)", "[config] 설정 파일: %s(없음; ARTEX_PG_DSN만 사용)")
+	Register("[config] Configuration file: %s (not found; using SCOPEWEAVER_PG_DSN only)", "[config] Configuration file: %s (not found; using SCOPEWEAVER_PG_DSN only)", "[config] 설정 파일: %s(없음; SCOPEWEAVER_PG_DSN만 사용)")
 	Register("[config] Skill directory: %s", "[config] Skill directory: %s", "[config] 스킬 디렉터리: %s")
 	Register("Work was cancelled; platform security controls blocked execution", "Work was cancelled; platform security controls blocked execution", "작업이 취소되어 플랫폼 보안 제어가 실행을 차단했습니다")
 	Register("Human approval was not granted (denied or timed out)", "Human approval was not granted (denied or timed out)", "사용자 승인이 부여되지 않았습니다(거부 또는 시간 초과)")

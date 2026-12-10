@@ -4,37 +4,26 @@
 
 An LLM multi-agent autonomous penetration-testing system (Go backend + Next.js frontend)
 
-English · [한국어](README.ko.md)
+English · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md)
 
 </div>
 
 ---
 
-> **About this project.** ScopeWeaver is a derivative of [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX),
-> rebranded and translated into English and Korean. It is built from upstream commit `160fe13`.
-
-Modification date: **2026-10-02**. See [provenance and changes](docs/PROVENANCE.md); this is not a release tag.
-
-[Verification status and known limitations](docs/VERIFICATION.md).
-
-> The code and architecture originate in ARTEX. This standalone derivative changes the product
-> name, English/Korean interface and messages, documentation, and distribution targets. See [Provenance and changes](#provenance-and-changes)
-> for the full list of what differs from upstream, and [License and disclaimer](#license-and-disclaimer)
-> for the AGPL-3.0 license and authorized-use guidance.
->
-> **Authorization.** This is a security-testing tool. Use it only against systems you own or are
-> explicitly authorized to test. Use it only for authorized penetration testing or bug bounty hunting.
+> **Authorization.** ScopeWeaver is for authorized penetration testing and bug bounty hunting. Test only systems you own or have explicit permission to assess, and follow the approved scope and program rules — see [License and disclaimer](#license-and-disclaimer).
 
 ---
 
 ## Language
 
-English is the default. Select English, Korean or Simplified Chinese (`zh-Hans`) in the interface.
+English is the default. Select English, Korean, Simplified Chinese (`zh-Hans`), Traditional Chinese
+(`zh-Hant`), Japanese (`ja`) or Spanish (`es`) in the interface.
 Bare `zh`, `zh-CN` and `zh-SG` resolve to Simplified Chinese; explicit Hans tags keep their script even
-with a Traditional region. Undeclared Traditional tags (`zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO`) fall
-through to the next preference rather than select Simplified Chinese. See the
+with a Traditional region. `zh-TW`, `zh-HK` and `zh-MO` select Traditional Chinese;
+explicit Hant tags keep their script even with a Simplified region. Japanese and Spanish regional
+tags resolve to `ja` and `es`. Unsupported languages fall through to the next preference. See the
 [contributor locale guide](web/src/i18n/README.md). The server's durable default is
-`language` in system settings; `SCOPEWEAVER_LANGUAGE` (or `ARTEX_LANGUAGE`) supplies the environment
+`language` in system settings; `SCOPEWEAVER_LANGUAGE` supplies the environment
 fallback. Operating-system `LANG` does not select the application language.
 
 Requests prefer `lang`, then supported `Accept-Language` preferences, then the `scopeweaver_locale`
@@ -61,10 +50,28 @@ and [mobile view](screenshots/en/mobile.png).
 | Findings | Settings |
 | ![English findings](screenshots/en/findings.png) | ![English settings](screenshots/en/settings.png) |
 
-Original Chinese screenshots remain in [the screenshots directory](screenshots), credited to
-[upstream ARTEX](https://github.com/Autumn-27/ARTEX/tree/160fe13c243be361eeac5408c40a96e824fa842c/screenshots).
-
 ---
+
+## Test scope and asset rules
+
+Company/task scope is the declared test scope: prompt-level guidance plus an asset-recording
+and coverage filter, not a network boundary. To block out-of-scope tool calls such as WebFetch
+or Bash, configure **Interception rules**. No such rules are configured by default beyond the
+built-in destructive-command rules. A real network boundary requires egress control outside
+ScopeWeaver, such as a firewall or an enforced proxy.
+
+Asset allow/block rules gate recording (`insert_assets`, `add_intent` and agent scope writes),
+not network calls. Edit task rules in **Task → Overview** and global block rules in
+**System → Intercept → Assets**. Task rules apply only inside a task; standalone chat uses
+global block rules only. Blocks take precedence over allows.
+
+**Domain (partial)** (`fuzzy_domain`) matches whole labels. Block rules match labels anywhere:
+`.gov` matches `x.gov` and `x.gov.uk`, not `a.government.com`. Allow rules match only the domain
+or its subdomains: `juice-shop.internal` allows `a.juice-shop.internal`, not
+`juice-shop.internal2` or `juice-shop.internal.attacker.com`. Existing rules may reject asset
+inserts that previously passed. Agent `add_task_scope` and worker automatic scope additions
+must pass the current asset gate; rule-read errors reject the write or skip the addition.
+Manual UI scope edits and pre-existing scope rows remain unchanged.
 
 ## Approval records
 
@@ -101,6 +108,15 @@ activate, or contact a provider. Coding Plan use is restricted to officially sup
 ScopeWeaver is not listed. See [provider setup and support limits](docs/llm-providers.md).
 To reduce cloud token use, see [Controlling token use](docs/llm-providers.md#controlling-token-use).
 
+Optional **OpenCode SDK bridge** profiles support pinned `native` CLI/client **2.3.0** (default) and
+`legacy` SDK/CLI **1.19.4**, with a separate bridge token and `providerID/modelID`. ScopeWeaver's
+Norma runtime keeps host tools and approvals. Legacy preserves safe JSON structure, allowing benign
+whitespace/escape normalization; it does not preserve original bytes and rejects unsafe integers. Both runtimes
+are unsupported on Windows. Prior runtime tests cover macOS arm64; Linux hosted CI results are pending.
+Local-only LLM mode rejects this bridge because its downstream provider may be cloud-based. See
+[SDK setup, limits and downgrade preparation](docs/llm-providers.md#opencode-sdk-bridge);
+older binaries cannot start with SDK profiles present.
+
 Optional **native Ollama** profiles run without an API key. Three templates cover Ollama on the same
 machine, on the host from Docker, and the opt-in `docker compose --profile local-llm` service. Selecting one reads installed models and prefills one, preferring declared tool support;
 it does not download or run a model. They send a 32K context (`num_ctx` 32,768), one request at a time and a 30-minute keep-alive. An opt-in
@@ -129,8 +145,9 @@ The script detects (and optionally installs) Docker, then lets you choose **① 
 Once it is up, open **http://localhost:8787** (the first visit lands on `/setup` to set the admin
 password).
 
-> The scripts speak English by default. For Korean prompts, set `SCOPEWEAVER_LANGUAGE=ko` (or
-> `ARTEX_LANGUAGE=ko`) before running, for example `SCOPEWEAVER_LANGUAGE=ko ./install.sh`.
+> Script prompts default to English. Set `SCOPEWEAVER_LANGUAGE` to
+> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja` or `es`, for example `SCOPEWEAVER_LANGUAGE=ko ./install.sh`.
+> Response tokens such as `y/n` and command/flag names remain unchanged.
 
 ### Option 2: Docker Compose (manual)
 
@@ -173,6 +190,45 @@ cp config.example.json config.json   # fill in the database connection
 > the new build. Running `./scopeweaver` directly means an update will not be relaunched.
 > To run in the background: `nohup ./start.sh >scopeweaver.log 2>&1 &`.
 
+**Windows (PowerShell): prepare PostgreSQL first.** The ZIP does not include PostgreSQL. If `start.bat`
+keeps restarting after `connection refused`, the backend cannot reach the configured database and the
+supervisor retries (1 s up to 60 s). Changing the port alone does not install or start PostgreSQL.
+
+1. Stop the loop with Ctrl+C (confirm if cmd.exe asks). Keep your existing `config.json` and database;
+   do not delete or overwrite them.
+2. If PostgreSQL is absent, install and start it separately with the
+   [official Windows installer](https://www.postgresql.org/download/windows/). `Get-Service postgresql*`
+   lists a conventional installer service; no match does not prove PostgreSQL is absent.
+3. Check the server's actual port in pgAdmin or `postgresql.conf` (`port`). The standard is `5432`; an
+   explicit `5433` is correct when the server really uses it. Substitute the verified port below.
+4. Verify the same host, port, role and database as the config (TCP success alone does not prove login):
+   ```powershell
+   Test-NetConnection 127.0.0.1 -Port 5432
+   psql -h 127.0.0.1 -p 5432 -U artex -d artex -W -c "SELECT current_database(), current_user, inet_server_port();"
+   ```
+   `psql` comes with the PostgreSQL client tools and must be on PATH. If the role or database does not
+   exist, create a dedicated one with your usual PostgreSQL administrator tools; never reset an existing database.
+5. Create `config.json` only when none exists (existing files are never overwritten), then edit only the
+   database fields:
+   ```powershell
+   if (!(Test-Path .\config.json)) { Copy-Item .\config.example.json .\config.json }
+   ```
+   The startup log line `[config] Configuration file:` shows the file in use. `SCOPEWEAVER_CONFIG` can select another file, and `SCOPEWEAVER_PG_DSN` or `database.dsn` override the fields.
+   The sample `database.password` is empty; if the server requires password authentication, set the
+   password you just tested (or keep a working mechanism such as `PGPASSWORD`/pgpass). Never share
+   passwords, full DSNs or the config file.
+6. If `skill_dir` holds a copied Unix path such as `/opt/scopeweaver/skills`, set it to `""` or remove it
+   so the adjacent `skills\` folder is used; keep an intentional custom path. `SCOPEWEAVER_SKILL_DIR` overrides
+   the config, so check it if the `[config] Skill directory:` log line still shows the wrong path.
+7. Run `.\start.bat`. Startup may create the configured database if it is missing and initializes its
+   schema, so the exact `dbname` matters; never point it at an unrelated or production database. The
+   early `Listening on` banner alone is not readiness: wait until `http://localhost:8787/api/health`
+   responds or the UI opens. A new database shows `/setup`; if an existing installation unexpectedly
+   shows `/setup`, stop and recheck the config source and `dbname` instead of resetting anything.
+
+The in-app update replaces only the binary; it does not refresh `config.example.json`, the docs or your
+existing `config.json`.
+
 ### Option 4: build a single binary from source
 
 ```bash
@@ -182,12 +238,9 @@ cd web && npm ci && npm run build:static && cd ..
 mkdir -p server/webui/dist
 cp -R web/out/. server/webui/dist/
 # 3) build (the embedui tag embeds the frontend)
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 ./start.sh
 ```
-
-> The build source path stays `./cmd/artex` and the Go module stays `github.com/Autumn-27/artex`
-> for compatibility with upstream. Only the output binary is named `scopeweaver`.
 
 ### Option 5: build cross-platform release archives
 
@@ -203,10 +256,10 @@ Archives include `THIRD_PARTY_NOTICES.txt`; container images retain the same not
 ```
 
 UPX-packed self-extracting binaries can clash with some Linux kernels, virtualization, or security
-policies, so UPX is off by default. Set custom targets with `ARTEX_TARGETS`, and pass `--upx` explicitly when you have confirmed the target is compatible:
+policies, so UPX is off by default. Set custom targets with `SCOPEWEAVER_TARGETS`, and pass `--upx` explicitly when you have confirmed the target is compatible:
 
 ```bash
-ARTEX_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
+SCOPEWEAVER_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
 ./build.sh --target linux/amd64 --upx
 ```
 
@@ -315,7 +368,7 @@ cp -r <unpacked>/skills ./ && cp <unpacked>/scopeweaver ./
 git pull
 cd web && npm ci && npm run build:static && cd ..
 cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/artex
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 # restart ./start.sh
 ```
 
@@ -331,7 +384,7 @@ extension. Reads are enabled by default, with task creation and pause/resume exp
 through configuration. The adapter uses the existing authenticated API and keeps ScopeWeaver's
 internal agents and model configuration intact.
 
-**Database** (`config.json`, or override with the environment variable `ARTEX_PG_DSN`):
+**Database** (`config.json`, or override with the environment variable `SCOPEWEAVER_PG_DSN`):
 
 ```json
 {
@@ -343,12 +396,9 @@ internal agents and model configuration intact.
 }
 ```
 
-> The configuration and environment keys keep the `ARTEX_*` prefix and the `artex` database defaults
-> for compatibility with upstream. Scripts also accept the `SCOPEWEAVER_*` aliases where noted.
-
 **LLM**: `export ANTHROPIC_API_KEY=sk-...` (or `OPENAI_API_KEY`), or set it on the UI's "LLM
-configuration" page. Optional: `ARTEX_LLM_PROVIDER` / `ARTEX_LLM_MODEL` / `ARTEX_LLM_BASE_URL` /
-`ARTEX_LLM_PROXY`. Each `SCOPEWEAVER_LLM_*` alias overrides its `ARTEX_LLM_*` counterpart; Ollama
+configuration" page. Optional: `SCOPEWEAVER_LLM_PROVIDER` / `SCOPEWEAVER_LLM_MODEL` / `SCOPEWEAVER_LLM_BASE_URL` /
+`SCOPEWEAVER_LLM_PROXY`; Ollama
 also accepts `CONTEXT_WINDOW_K`, `MAX_CONCURRENT`, `KEEP_ALIVE` and `MAX_TOKENS` suffixes
 ([full list](docs/llm-providers.md#environment-and-configuration)).
 
@@ -394,7 +444,7 @@ Demo mode only produces clearly labeled simulated records and does not touch rea
 ./dev.sh    # backend(:8787) + traffic proxy(:8788) + frontend next dev(:5173) → http://localhost:5173
 ```
 
-- Backend: `go run ./cmd/artex` (without `-tags embedui` the frontend is not embedded)
+- Backend: `go run ./cmd/scopeweaver` (without `-tags embedui` the frontend is not embedded)
 - Frontend: `cd web && npm run dev` (`/api` is reverse-proxied to the backend, with hot reload)
 - Tests: `go test ./...`
 - Mock preview (no backend): `cd web && NEXT_PUBLIC_MOCK=1 npm run dev`
@@ -403,7 +453,7 @@ Demo mode only produces clearly labeled simulated records and does not touch rea
 
 ## Architecture
 
-ScopeWeaver (ARTEX under the hood) is an **LLM multi-agent autonomous penetration system**: a single
+ScopeWeaver is an **LLM multi-agent autonomous penetration system**: a single
 Go backend (with the Next.js frontend embedded) plus PostgreSQL. Agent capabilities come from the
 [`norma`](https://github.com/Autumn-27/norma) SDK (`agentcore` / `tool` / `permission` / `harness` /
 `memory` / `transcript`). The core is a **two-graph architecture**, with two autonomy mechanisms
@@ -608,56 +658,18 @@ own.
 
 ---
 
-## Provenance and changes
-
-ScopeWeaver is derived from [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) at upstream commit
-`160fe13`. Changes in this standalone derivative:
-
-- **Product name**: "ARTEX" → "ScopeWeaver" in the user-visible documentation, scripts, and
-  distribution. The Go module (`github.com/Autumn-27/artex`), the build source path (`./cmd/artex`),
-  the `ARTEX_*` config/env keys, and the `artex` database defaults are **kept** for compatibility.
-- **Documentation language**: English is the default; a Korean translation lives in
-  [README.ko.md](README.ko.md) and under [docs/ko](docs/ko/README.md).
-- **Script language**: setup/build/start/update/reset-password prompts default to English, with
-  Korean selectable via `SCOPEWEAVER_LANGUAGE=ko` (`ARTEX_LANGUAGE=ko` also works). No network
-  translation is used.
-- **Distribution**: the output binary is `scopeweaver`, release archives are
-  `scopeweaver-<version>-<os>-<arch>.zip`, the repository is
-  `https://github.com/cskwork/scopeweaver`, and container images target this repo's GHCR. Upstream's
-  Docker Hub image (`autumn27/artex`) is not used.
-- **ScopeWeaver release history**: standalone releases start at `v0.1.0`, with notes under
-  [log/](log/changelog-v0.1.0.md). Version tags trigger platform archives and container builds.
-  Docker Compose continues to build locally unless a published image is explicitly selected.
-
-The changelog translation in [CHANGELOG.md](CHANGELOG.md) describes the history of the **upstream
-ARTEX** project faithfully; it does not attribute those changes to ScopeWeaver.
-
-### Screenshots and localized assets
-
-The localized captures are in `screenshots/en/` and `screenshots/ko/`. They show the included demo
-fixtures on desktop and mobile. Original ARTEX screenshots elsewhere in `screenshots/` remain
-unchanged and credited to upstream.
-
----
-
 ## Credits
 
-- **Upstream**: [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) — the project this derivative is
-  derived from. The original code and architecture are credited to its authors.
 - **Agent SDK**: [`norma`](https://github.com/Autumn-27/norma).
 - **Asset sync**: [ScopeSentry](https://github.com/Autumn-27/ScopeSentry).
 - **Approval-detail UI**: [AegisHook](https://github.com/RuoJi6/AegisHook).
 - **Reference**: [Cairn](https://github.com/oritera/Cairn).
-- **Upstream community**: the ARTEX authors run the WeChat public account **SecSentry**
-  (`screenshots/wx.png` is their QR code, kept as an upstream asset). This is the upstream project's
-  channel, not a ScopeWeaver channel.
 
 ---
 
 ## License and disclaimer
 
-> The upstream AGPL-3.0 license is preserved. The usage guidance below describes ScopeWeaver's
-> authorized penetration testing and bug bounty hunting policy.
+Licensed under AGPL-3.0 (based on [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX); see [LICENSE](LICENSE) and [PROVENANCE](docs/PROVENANCE.md)).
 
 ### Open-source license
 
@@ -669,21 +681,19 @@ also be open-sourced under AGPL-3.0**; in particular, **if you modify this proje
 users over a network (for example, as a hosted service), you must also make the corresponding
 complete source code available to those users.**
 
-> ⚠️ **Important**: an open-source license does not by itself grant authorization to test a system.
-> Use ScopeWeaver only for penetration testing with the owner’s explicit authorization or for bug
-> bounty testing within the program’s permitted scope and rules.
+> ⚠️ **Important**: an open-source license does not grant permission to test a system. Use this software only for penetration testing with explicit authorization or bug bounty testing within the program’s approved scope and rules.
 
 **This software should be used only for authorized penetration testing or bug bounty hunting.**
 
 ### Permitted use
 
-- Conduct penetration testing only with explicit authorization from the system owner.
-- Hunt bugs only within the scope and rules of a bug bounty program that permits your testing.
+- Conduct penetration tests with explicit authorization from the system owner.
+- Hunt bugs only within a bug bounty program’s permitted scope, methods, and rules.
 
 ### Prohibited
 
 - Do not test systems without explicit authorization or outside the agreed scope.
-- Do not exceed a bug bounty program's permitted targets, methods, or testing limits.
+- Do not exceed a bug bounty program’s permitted targets, methods, or testing limits.
 - Do not use this tool for illegal intrusion, data theft, extortion, denial of service, or any
   destructive or criminal activity.
 - Do not use this tool for anything that violates the laws and regulations of your country or region.

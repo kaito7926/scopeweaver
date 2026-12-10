@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Autumn-27/artex/config"
+	"github.com/cskwork/scopeweaver/config"
 )
 
 // withLiveDSN temporarily overrides the package-level liveDSN (captured at init)
@@ -75,6 +75,7 @@ func (f *fakeT) Fatalf(format string, args ...any) {
 
 func TestResolveDSNSkipsWhenUnset(t *testing.T) {
 	t.Setenv(EnvTestDSN, "") // empty is treated as unset (TrimSpace); restored by t.Setenv
+	t.Setenv(LegacyEnvTestDSN, "")
 
 	f := &fakeT{}
 	got := resolveDSN(f)
@@ -82,7 +83,7 @@ func TestResolveDSNSkipsWhenUnset(t *testing.T) {
 		t.Fatalf("resolveDSN = %q, want empty", got)
 	}
 	if !f.skipped {
-		t.Fatal("expected Skip to be called when ARTEX_TEST_DSN is unset")
+		t.Fatal("expected Skip to be called when SCOPEWEAVER_TEST_DSN is unset")
 	}
 	if f.fataled {
 		t.Fatalf("unexpected Fatalf: %s", f.fatalMsg)
@@ -93,6 +94,7 @@ func TestResolveDSNFatalsOnLiveDSN(t *testing.T) {
 	const live = "postgres://sw_user@fedora:5432/scopeweaver?sslmode=disable"
 	withLiveDSN(t, live)
 	t.Setenv(EnvTestDSN, live)
+	t.Setenv(LegacyEnvTestDSN, "")
 
 	f := &fakeT{}
 	got := resolveDSN(f)
@@ -100,7 +102,7 @@ func TestResolveDSNFatalsOnLiveDSN(t *testing.T) {
 		t.Fatalf("resolveDSN = %q, want empty on same-as-live", got)
 	}
 	if !f.fataled {
-		t.Fatal("expected Fatalf when ARTEX_TEST_DSN points at the live database")
+		t.Fatal("expected Fatalf when SCOPEWEAVER_TEST_DSN points at the live database")
 	}
 	if f.skipped {
 		t.Fatalf("unexpected Skip: %s", f.skipMsg)
@@ -112,6 +114,7 @@ func TestResolveDSNReturnsThrowawayDSN(t *testing.T) {
 	const testDSN = "postgres://sw_user_test@/scopeweaver_test_1?host=/tmp&sslmode=disable"
 	withLiveDSN(t, live)
 	t.Setenv(EnvTestDSN, testDSN)
+	t.Setenv(LegacyEnvTestDSN, "")
 
 	f := &fakeT{}
 	got := resolveDSN(f)
@@ -123,8 +126,21 @@ func TestResolveDSNReturnsThrowawayDSN(t *testing.T) {
 	}
 }
 
-// TestDisabledDSNShadowsLiveConfig checks the value Main exports as ARTEX_PG_DSN
-// when ARTEX_TEST_DSN is unset: it must win over a config.json that names the
+func TestResolveDSNFallsBackToLegacyEnv(t *testing.T) {
+	const live = "postgres://sw_user@fedora:5432/scopeweaver?sslmode=disable"
+	const testDSN = "postgres://sw_user_test@/scopeweaver_test_legacy?host=/tmp&sslmode=disable"
+	withLiveDSN(t, live)
+	t.Setenv(EnvTestDSN, "")
+	t.Setenv(LegacyEnvTestDSN, testDSN)
+
+	f := &fakeT{}
+	if got := resolveDSN(f); got != testDSN || f.skipped || f.fataled {
+		t.Fatalf("legacy fallback = %q (skip=%v fatal=%v), want %q", got, f.skipped, f.fataled, testDSN)
+	}
+}
+
+// TestDisabledDSNShadowsLiveConfig checks the value Main exports as SCOPEWEAVER_PG_DSN
+// when SCOPEWEAVER_TEST_DSN is unset: it must win over a config.json that names the
 // live database, and connecting to it must fail without reaching any server.
 func TestDisabledDSNShadowsLiveConfig(t *testing.T) {
 	cfg := filepath.Join(t.TempDir(), "config.json")
@@ -133,7 +149,8 @@ func TestDisabledDSNShadowsLiveConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("SCOPEWEAVER_CONFIG", cfg)
-	t.Setenv("ARTEX_PG_DSN", disabledDSN)
+	t.Setenv("SCOPEWEAVER_PG_DSN", disabledDSN)
+	t.Setenv("ARTEX_PG_DSN", "")
 
 	got, _, err := config.PostgresDSN()
 	if err != nil {

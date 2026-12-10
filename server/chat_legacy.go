@@ -4,9 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"github.com/Autumn-27/artex/chatstate"
-	"github.com/Autumn-27/artex/db"
-	"github.com/Autumn-27/artex/locale"
+	"github.com/cskwork/scopeweaver/chatstate"
+	"github.com/cskwork/scopeweaver/db"
+	"github.com/cskwork/scopeweaver/locale"
 	"github.com/Autumn-27/norma/llm"
 	"github.com/Autumn-27/norma/transcript"
 	"os"
@@ -108,7 +108,7 @@ func (s *Server) ensureLegacyChatHistory(ctx context.Context, ref chatstate.Sess
 			return nil
 		}
 		matched := false
-		for _, lang := range []locale.Lang{locale.En, locale.Ko, locale.ZhHans} {
+		for _, lang := range locale.Languages() {
 			value := composeAgentMessageForLanguage(dto.Text, dto.Attachments, s.chatPromptDir(ref), lang)
 			if value == actual {
 				full[i] = value

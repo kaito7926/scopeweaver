@@ -37,7 +37,7 @@ set -euo pipefail
 printf 'go %s\n' "$*" >> calls.log
 case "$*" in
   version) printf 'go version fixture\n' ;;
-  'build -tags embedui -trimpath -o scopeweaver ./cmd/artex')
+  'build -tags embedui -trimpath -o scopeweaver ./cmd/scopeweaver')
     [[ "${CGO_ENABLED:-}" == 0 ]]
     [[ -f server/webui/dist/index.html ]]
     ;;
@@ -76,7 +76,7 @@ run_installer() {
 assert_output() {
   [[ "$(cat "$fixture/server/webui/dist/index.html")" == "$INSTALL_FIXTURE_CONTENT" ]] || fail 'incorrect frontend output'
   [[ ! -e "$fixture/server/webui/dist/out" ]] || fail 'frontend output was nested under dist/out'
-  grep -Fxq 'go build -tags embedui -trimpath -o scopeweaver ./cmd/artex' "$fixture/calls.log" || fail 'embedded build did not run'
+  grep -Fxq 'go build -tags embedui -trimpath -o scopeweaver ./cmd/scopeweaver' "$fixture/calls.log" || fail 'embedded build did not run'
   grep -Fxq start "$fixture/calls.log" || fail 'startup did not run'
 }
 
@@ -104,7 +104,7 @@ for stage in ci build; do
 done
 
 export INSTALL_FIXTURE_FAIL=''
-for language in en ko; do
+for language in en ko zh-Hans zh-Hant ja es; do
   export INSTALL_FIXTURE_LANGUAGE="$language" INSTALL_FIXTURE_OLLAMA=1
   rm -f "$fixture/config.json"
   export INSTALL_FIXTURE_ANSWERS='2\n1\n\n\n\n\nscopeweaver_test_install\n\ny\nqwen2.5-coder:7b\n'

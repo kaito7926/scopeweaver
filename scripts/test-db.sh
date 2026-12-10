@@ -25,7 +25,7 @@ cleanup() { dropdb --if-exists "$DB" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 createdb -O "$TEST_DB_ROLE" "$DB"
-export ARTEX_TEST_DSN="postgres://${TEST_DB_ROLE}@/${DB}?host=${TEST_DB_HOST}&sslmode=disable"
+export SCOPEWEAVER_TEST_DSN="postgres://${TEST_DB_ROLE}@/${DB}?host=${TEST_DB_HOST}&sslmode=disable"
 
 echo "test database: ${DB} (owner ${TEST_DB_ROLE}, host ${TEST_DB_HOST})"
 go test ./db/ ./server/ ./agent/ -count=1 "$@"

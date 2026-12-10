@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Autumn-27/artex/db"
+	"github.com/cskwork/scopeweaver/db"
 )
 
 // LogLine is one captured backend log entry exposed by the /api/logs endpoints.
@@ -40,7 +40,17 @@ type logSinkT struct {
 	out  io.Writer // passthrough (stderr)
 
 	dbOnce sync.Once
-	dbCh   chan dbWriteReq // buffered async channel; nil until SetDB is called
+	dbCh   chan dbWriteReq // buffered enqueue; nil once detached (never closed)
+	// Writer lifecycle, bound to exactly dbPG: dbWriteCancel bounds in-flight DB
+	// work; dbStop asks the writer to finish; dbDone is closed by the writer on
+	// exit and joined by every same-owner StopDB. dbStopping makes close/cancel
+	// happen exactly once; ownership fields survive the stop so repeated
+	// same-owner stops keep sharing the same completion.
+	dbWriteCancel context.CancelFunc
+	dbStop        chan struct{}
+	dbDone        chan struct{}
+	dbPG          *db.DB
+	dbStopping    bool
 }
 
 var logSink = &logSinkT{cap: 3000, subs: map[chan LogLine]struct{}{}, out: os.Stderr}
@@ -52,19 +62,34 @@ func StartLogCapture() { log.SetOutput(logSink) }
 // SetDB wires a postgres DB into the sink once (idempotent). It:
 //  1. Restores the last 100 log rows from DB into the ring so the /logs page
 //     shows history immediately after restart.
-//  2. Starts an async goroutine that persists every subsequent log line to DB.
-func (s *logSinkT) SetDB(ctx context.Context, pg *db.DB) {
+//  2. Starts an async writer tracked by the server's background drain.
+func (s *logSinkT) SetDB(ctx context.Context, pg *db.DB, background ...*sync.WaitGroup) {
 	if pg == nil {
 		return
 	}
 	s.dbOnce.Do(func() {
 		ch := make(chan dbWriteReq, 2000)
+		stop := make(chan struct{})
+		done := make(chan struct{})
+		// Server cancellation stops dequeuing but lets an in-flight insert finish
+		// under the background drain. StopDB explicitly cancels both restore and
+		// insert SQL so direct manager close can join without waiting for a lock.
+		writeCtx, writeCancel := context.WithCancel(context.WithoutCancel(ctx))
+		restoreCtx, restoreCancel := context.WithCancel(ctx)
+		defer restoreCancel()
 		s.mu.Lock()
 		s.dbCh = ch
+		s.dbWriteCancel = func() {
+			restoreCancel()
+			writeCancel()
+		}
+		s.dbStop = stop
+		s.dbDone = done
+		s.dbPG = pg
 		s.mu.Unlock()
 
 		// Restore last 100 rows from DB → prepend to ring as history context.
-		if logs, err := pg.RecentLogs(100); err == nil && len(logs) > 0 {
+		if logs, err := pg.RecentLogsContext(restoreCtx, 100); err == nil && len(logs) > 0 {
 			s.mu.Lock()
 			restored := make([]LogLine, 0, len(logs))
 			for _, l := range logs {
@@ -86,16 +111,22 @@ func (s *logSinkT) SetDB(ctx context.Context, pg *db.DB) {
 			s.mu.Unlock()
 		}
 
-		// Async writer: picks from channel and inserts into server_logs.
-		// Uses os.Stderr directly to report errors and avoids recursive log calls.
-		go func() {
+		// Async writer: drains the queue into server_logs. Errors go to stderr
+		// directly (no recursive logging). It exits on stop, on ctx.Done, or if
+		// the channel is ever closed, and always closes done so StopDB joins
+		// deterministically. StopDB cancels writeCtx to bound stuck inserts.
+		writer := func() {
+			defer close(done)
+			defer writeCancel()
 			for {
 				select {
 				case req, ok := <-ch:
-					if !ok {
+					// Shutdown may leave queued or later lines out of the DB;
+					// Write still passes every line through to stderr.
+					if !ok || ctx.Err() != nil || writeCtx.Err() != nil {
 						return
 					}
-					id, err := pg.InsertLog(req.ll.Level, req.ll.Tag, req.ll.Text)
+					id, err := insertSinkLog(writeCtx, pg, req.ll)
 					if err != nil {
 						_, _ = os.Stderr.Write([]byte("[logsink] db write: " + err.Error() + "\n"))
 						continue
@@ -109,12 +140,73 @@ func (s *logSinkT) SetDB(ctx context.Context, pg *db.DB) {
 						}
 					}
 					s.mu.Unlock()
+				case <-stop:
+					return
 				case <-ctx.Done():
 					return
 				}
 			}
-		}()
+		}
+		if len(background) > 0 && background[0] != nil {
+			background[0].Go(writer)
+		} else {
+			go writer()
+		}
 	})
+}
+
+// insertSinkLog keeps cancellation from leaving an autocommit INSERT behind.
+// pgx can return a canceled query before its asynchronous server cancellation
+// and connection cleanup finish. If a lock is released in that interval, an
+// autocommit INSERT can still persist after StopDB joined the writer. With an
+// explicit transaction, a canceled INSERT never reaches Commit; connection
+// cleanup rolls it back even if the server finishes executing it meanwhile.
+func insertSinkLog(ctx context.Context, pg *db.DB, line LogLine) (int64, error) {
+	tx, err := pg.BeginTx(ctx, nil)
+	if err != nil {
+		return 0, err
+	}
+	defer tx.Rollback()
+	var id int64
+	if err := tx.QueryRowContext(ctx,
+		"INSERT INTO server_logs(level,tag,text) VALUES($1,$2,$3) RETURNING id",
+		line.Level, line.Tag, line.Text,
+	).Scan(&id); err != nil {
+		return 0, err
+	}
+	if err := tx.Commit(); err != nil {
+		return 0, err
+	}
+	return id, nil
+}
+
+// StopDB detaches DB persistence for exactly pg and joins the writer, so the
+// caller can close pg without racing it. It cancels the writer's DB context
+// first, bounding any in-flight query, then asks it to finish and waits for
+// completion. Nil-safe and idempotent; concurrent same-owner stops share the
+// same completion; a pg that was never bound (or a different manager's DB) is
+// ignored. The ring, stderr passthrough and SSE subscribers keep working. The
+// join waits without sink.mu (the writer stamps DBIDs under that lock), and
+// dbCh is never closed (add sends after unlocking, so a close would race an
+// enqueue; detached references only fill the abandoned buffer).
+func (s *logSinkT) StopDB(pg *db.DB) {
+	if pg == nil {
+		return
+	}
+	s.mu.Lock()
+	if s.dbPG != pg {
+		s.mu.Unlock()
+		return
+	}
+	if !s.dbStopping {
+		s.dbStopping = true
+		s.dbCh = nil // detach: no new enqueue can observe the channel
+		s.dbWriteCancel()
+		close(s.dbStop)
+	}
+	done := s.dbDone
+	s.mu.Unlock()
+	<-done // shared join: every same-owner stop waits for the same completion
 }
 
 // Write implements io.Writer for the log package: one call per log.Printf line.
