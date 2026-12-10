@@ -238,3 +238,11 @@ and docs/PROVENANCE.md for source and modification details.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+Strix skill references, copyright their respective contributors.
+Source: https://github.com/usestrix/strix/tree/14cc948c36e90517a774cf32bdfe5d8cd3605b62/strix/skills
+Imported via PhucQuan/scopeweaver@4dff847e4baaf1a8e8a36b3faae5f5055579e43f.
+The severity calibration and fix verification references are under
+skills/strix-analysis/references/. ScopeWeaver adapted the skill entry and
+the fix verification reference for defensive code review.
+Licensed under Apache-2.0. See docs/third_party/STRIX_APACHE-2.0.txt.
