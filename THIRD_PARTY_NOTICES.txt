@@ -246,3 +246,10 @@ The severity calibration and fix verification references are under
 skills/strix-analysis/references/. ScopeWeaver adapted the skill entry and
 the fix verification reference for defensive code review.
 Licensed under Apache-2.0. See docs/third_party/STRIX_APACHE-2.0.txt.
+
+Decepticon skill adaptations, copyright 2025 BitterSecurity.
+Source: https://github.com/BitterSecurity/Decepticon/tree/f5321cc2c64e706adbb51c4271e2e114a4109314/packages/decepticon/decepticon/skills
+Adapted plugins/verifier/bounty-report/SKILL.md and
+standard/dfir/specialist-methods/SKILL.md for ScopeWeaver reporting and
+defensive evidence review. Licensed under Apache-2.0.
+See docs/third_party/DECEPTICON_APACHE-2.0.txt.
